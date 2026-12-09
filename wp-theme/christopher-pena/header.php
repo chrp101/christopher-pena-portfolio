@@ -1,0 +1,91 @@
+<?php
+/**
+ * Theme Header Template
+ *
+ * @package Christopher_Pena_Portfolio
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$cp_name         = get_theme_mod( 'cp_full_name', 'Christopher Pena' );
+$cp_monogram     = get_theme_mod( 'cp_monogram', 'CP' );
+$cp_linkedin_url = get_theme_mod( 'cp_linkedin_url', 'https://www.linkedin.com/in/pena-christopher/' );
+?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?> data-theme="dark">
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="icon" type="image/svg+xml" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/favicon.svg' ); ?>" />
+	<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+
+<!-- Scroll Telemetry Laser Progress Bar -->
+<div class="scroll-laser" aria-hidden="true">
+	<div class="scroll-laser__fill"></div>
+</div>
+
+<!-- Ambient Cyber Grid & Radial Orbs -->
+<div class="ambient-backdrop" aria-hidden="true">
+	<div class="ambient-grid"></div>
+	<div class="ambient-orb ambient-orb--cyan"></div>
+	<div class="ambient-orb ambient-orb--indigo"></div>
+	<div class="ambient-orb ambient-orb--emerald"></div>
+</div>
+
+<!-- Floating Glassmorphic Command Header -->
+<header class="site-header" id="top">
+	<div class="nav-shell">
+		<a href="<?php echo esc_url( is_front_page() ? '#top' : home_url( '/' ) ); ?>" class="brand" aria-label="<?php echo esc_attr( $cp_name ); ?> Home">
+			<span class="brand__monogram"><?php echo esc_html( $cp_monogram ); ?></span>
+			<span class="brand__text"><?php echo esc_html( $cp_name ); ?> <span>//</span></span>
+		</a>
+
+		<nav class="nav-links" id="primary-nav" aria-label="<?php esc_attr_e( 'Primary Navigation', 'christopher-pena' ); ?>">
+			<?php
+			if ( has_nav_menu( 'primary' ) ) {
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'depth'          => 1,
+					)
+				);
+			} else {
+				?>
+				<ul>
+					<li><a href="<?php echo esc_url( cp_section_url( 'about' ) ); ?>">About</a></li>
+					<li><a href="<?php echo esc_url( cp_section_url( 'portfolio' ) ); ?>">Portfolio</a></li>
+					<li><a href="<?php echo esc_url( cp_section_url( 'capabilities' ) ); ?>">Capabilities</a></li>
+					<li><a href="<?php echo esc_url( cp_section_url( 'journey' ) ); ?>">Experience</a></li>
+					<li><a href="<?php echo esc_url( cp_section_url( 'stack' ) ); ?>">Tech Stack</a></li>
+					<li><a href="<?php echo esc_url( cp_section_url( 'contact' ) ); ?>">Contact</a></li>
+				</ul>
+				<?php
+			}
+			?>
+		</nav>
+
+		<div class="nav-actions">
+			<span class="telemetry-readout" id="scroll-depth-readout">DEPTH // 00%</span>
+			<button type="button" class="icon-btn" id="theme-toggle" aria-label="<?php esc_attr_e( 'Toggle color theme', 'christopher-pena' ); ?>" title="Toggle Dark/Light HUD Mode">
+				<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+				</svg>
+			</button>
+			<a href="<?php echo esc_url( $cp_linkedin_url ); ?>" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+				LinkedIn ↗
+			</a>
+			<button type="button" class="icon-btn mobile-toggle" id="mobile-nav-toggle" aria-label="<?php esc_attr_e( 'Toggle Menu', 'christopher-pena' ); ?>" aria-expanded="false">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+					<path d="M4 7h16M4 12h16M4 17h16"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+</header>

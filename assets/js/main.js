@@ -1,0 +1,511 @@
+/* ==========================================================================
+   Christopher Pena — Dynamic Scroll Telemetry, Neural Canvas & UI Interactions
+   Shared by Standalone Preview & WordPress Theme
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const root = document.documentElement;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------------------------------
+     1. Theme Mode Switcher (Dark Cyber Default / Light Glass Toggle)
+     ------------------------------------------------------------------------ */
+  const themeBtn = document.getElementById('theme-toggle');
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('cp_theme');
+  } catch (e) {
+    savedTheme = null;
+  }
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('cp_theme', next);
+      } catch (e) {
+        // Ignore storage restrictions in private/file contexts
+      }
+      themeBtn.setAttribute('aria-label', 'Switch to ' + current + ' theme');
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Mobile Navigation Drawer
+     ------------------------------------------------------------------------ */
+  const mobileToggle = document.getElementById('mobile-nav-toggle');
+  const navMenu = document.getElementById('primary-nav');
+
+  if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener('click', function () {
+      const isOpen = navMenu.classList.toggle('is-open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navMenu.classList.remove('is-open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Scroll-Driven Telemetry, 3D Portfolio Perspective & Timeline Beam
+     ------------------------------------------------------------------------ */
+  const header = document.querySelector('.site-header');
+  const depthReadout = document.getElementById('scroll-depth-readout');
+  const portfolioStage = document.querySelector('.portfolio-stage');
+  const timelineEl = document.querySelector('.timeline');
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href*="#"]'));
+
+  let ticking = false;
+
+  function updateScrollDynamics() {
+    const scrollY = window.scrollY || window.pageYOffset;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+    root.style.setProperty('--scroll-progress', progress.toFixed(4));
+
+    if (depthReadout) {
+      const pct = String(Math.round(progress * 100)).padStart(2, '0');
+      depthReadout.textContent = 'DEPTH // ' + pct + '%';
+    }
+
+    if (header) {
+      header.classList.toggle('is-scrolled', scrollY > 36);
+    }
+
+    // 3D Scroll-linked Portfolio Stage perspective leveling
+    if (portfolioStage && !prefersReducedMotion && window.innerWidth > 768) {
+      const rect = portfolioStage.getBoundingClientRect();
+      const viewportH = window.innerHeight;
+      // Progress reaches 1 when top of portfolioStage reaches ~30% from top of viewport
+      const raw = (viewportH - rect.top) / (viewportH * 0.72);
+      const clamped = Math.min(1, Math.max(0, raw));
+      const tilt = ((1 - clamped) * 14).toFixed(2) + 'deg';
+      const scale = (0.93 + clamped * 0.07).toFixed(3);
+      root.style.setProperty('--portfolio-tilt', tilt);
+      root.style.setProperty('--portfolio-scale', scale);
+    }
+
+    // Scroll-linked Fiber-Optic Timeline Beam
+    if (timelineEl) {
+      const tRect = timelineEl.getBoundingClientRect();
+      const viewMid = window.innerHeight * 0.68;
+      const fillRatio = Math.min(1, Math.max(0, (viewMid - tRect.top) / Math.max(1, tRect.height)));
+      root.style.setProperty('--timeline-fill', (fillRatio * 100).toFixed(1) + '%');
+    }
+
+    // Active Section Scroll-Spy
+    let activeId = '';
+    const spyOffset = scrollY + window.innerHeight * 0.34;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= spyOffset) {
+        activeId = sections[i].id;
+      }
+    }
+    if (activeId) {
+      navAnchors.forEach(function (a) {
+        const href = a.getAttribute('href') || '';
+        const hash = href.includes('#') ? href.split('#')[1] : '';
+        a.classList.toggle('is-active', hash === activeId);
+      });
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(updateScrollDynamics);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateScrollDynamics, { passive: true });
+  updateScrollDynamics();
+
+  /* ------------------------------------------------------------------------
+     4. IntersectionObserver Staggered Reveals & Metric Counters
+     ------------------------------------------------------------------------ */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const counterEls = document.querySelectorAll('[data-count-to]');
+
+  function animateCounter(el) {
+    if (el.dataset.counted === 'true') return;
+    el.dataset.counted = 'true';
+
+    const target = parseFloat(el.getAttribute('data-count-to') || '0');
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+
+    if (prefersReducedMotion) {
+      el.textContent = prefix + target + suffix;
+      return;
+    }
+
+    const duration = 1300;
+    const start = performance.now();
+
+    function step(now) {
+      const elapsed = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      const val = Math.round(target * eased);
+      el.textContent = prefix + val + suffix;
+      if (elapsed < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = prefix + target + suffix;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const delay = entry.target.getAttribute('data-delay');
+          if (delay) {
+            entry.target.style.transitionDelay = delay + 'ms';
+          }
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+
+    const counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    counterEls.forEach(function (el) {
+      counterObserver.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    counterEls.forEach(animateCounter);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Cursor Spotlight & Subtle 3D HUD Tilt
+     ------------------------------------------------------------------------ */
+  const spotlightCards = document.querySelectorAll('.spotlight-card');
+  spotlightCards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  const hudCard = document.getElementById('hero-hud-card');
+  if (hudCard && !prefersReducedMotion) {
+    hudCard.addEventListener('mousemove', function (e) {
+      const rect = hudCard.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width - 0.5;
+      const relY = (e.clientY - rect.top) / rect.height - 0.5;
+      hudCard.style.transform =
+        'perspective(900px) rotateY(' + (relX * 8).toFixed(2) + 'deg) rotateX(' + (-relY * 8).toFixed(2) + 'deg)';
+    });
+    hudCard.addEventListener('mouseleave', function () {
+      hudCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Hero Role Typewriter Cycling
+     ------------------------------------------------------------------------ */
+  const roleTarget = document.getElementById('typewriter-role');
+  const roles = (window.CP_CONFIG && Array.isArray(window.CP_CONFIG.roles) && window.CP_CONFIG.roles.length)
+    ? window.CP_CONFIG.roles
+    : [
+        'Web & WordPress Platform Architect',
+        'Full-Stack & AI Workflow Builder',
+        'Digital Healthcare UX Engineer',
+        'Performance & Automation Specialist'
+      ];
+
+  if (roleTarget && !prefersReducedMotion) {
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let deleting = false;
+
+    function tickRole() {
+      const currentWord = roles[roleIdx];
+      if (!deleting) {
+        charIdx++;
+        roleTarget.textContent = currentWord.slice(0, charIdx);
+        if (charIdx >= currentWord.length) {
+          deleting = true;
+          setTimeout(tickRole, 2200);
+          return;
+        }
+        setTimeout(tickRole, 48);
+      } else {
+        charIdx--;
+        roleTarget.textContent = currentWord.slice(0, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(tickRole, 260);
+          return;
+        }
+        setTimeout(tickRole, 26);
+      }
+    }
+    setTimeout(function () {
+      deleting = true;
+      tickRole();
+    }, 2400);
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Interactive Bio Terminal Tabs
+     ------------------------------------------------------------------------ */
+  const termTabs = document.querySelectorAll('.terminal-tab');
+  const termCmd = document.getElementById('terminal-cmd-text');
+  const termOut = document.getElementById('terminal-output-text');
+
+  const terminalPayloads = {
+    whoami: {
+      cmd: 'whoami --profile --json',
+      out:
+        '{\n' +
+        '  "name": "Christopher Pena",\n' +
+        '  "focus": ["WordPress Architecture", "Full-Stack Web", "AI & Desktop Automation"],\n' +
+        '  "featured_production": "https://qualityoflifehospicenv.com/",\n' +
+        '  "linkedin": "https://www.linkedin.com/in/pena-christopher/",\n' +
+        '  "github": "https://github.com/chrp101",\n' +
+        '  "status": "Building fast, accessible, high-trust digital systems"\n' +
+        '}'
+    },
+    stack: {
+      cmd: 'stack --inspect --production',
+      out:
+        '▸ CMS & Web:     WordPress 7.x, Custom PHP Themes, Elementor Pro, REST API\n' +
+        '▸ Frontend:      HTML5, Modern CSS3, Vanilla ES6+, Scroll & Canvas Motion\n' +
+        '▸ Optimization:  LiteSpeed UCSS, Core Web Vitals, Technical SEO, Schema\n' +
+        '▸ Compliance:    WCAG / Ally Accessibility, Bilingual EN/ES, Privacy UX\n' +
+        '▸ Systems & AI:  C# / .NET 8 WPF, PowerShell, Git, AI-Augmented Workflows'
+    },
+    links: {
+      cmd: 'network --verify-endpoints',
+      out:
+        '[200 OK] Portfolio  → https://qualityoflifehospicenv.com/\n' +
+        '[LINKED] LinkedIn   → https://www.linkedin.com/in/pena-christopher/\n' +
+        '[ACTIVE] GitHub     → https://github.com/chrp101\n' +
+        '[READY]  WP Theme   → Native WordPress Theme & Customizer Enabled'
+    }
+  };
+
+  termTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      const key = tab.getAttribute('data-term-tab');
+      const payload = terminalPayloads[key];
+      if (!payload || !termCmd || !termOut) return;
+
+      termTabs.forEach(function (t) { t.classList.remove('is-active'); });
+      tab.classList.add('is-active');
+      termCmd.textContent = payload.cmd;
+      termOut.textContent = payload.out;
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     8. Portfolio Case Study Tabs & Category Filter
+     ------------------------------------------------------------------------ */
+  const caseTabs = document.querySelectorAll('.case-tab');
+  const casePanels = document.querySelectorAll('.case-panel');
+
+  caseTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const targetId = btn.getAttribute('data-case-target');
+      caseTabs.forEach(function (b) { b.classList.remove('is-active'); });
+      casePanels.forEach(function (p) {
+        p.classList.toggle('is-active', p.id === targetId);
+      });
+      btn.classList.add('is-active');
+    });
+  });
+
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const projectCards = document.querySelectorAll('.project-card[data-category]');
+
+  filterPills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      const filter = pill.getAttribute('data-filter');
+      filterPills.forEach(function (p) { p.classList.remove('is-active'); });
+      pill.classList.add('is-active');
+
+      projectCards.forEach(function (card) {
+        const cat = card.getAttribute('data-category');
+        const match = filter === 'all' || cat === filter;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     9. Contact Form Handler (WordPress AJAX + Static Preview Fallback)
+     ------------------------------------------------------------------------ */
+  const contactForm = document.getElementById('cp-contact-form');
+  const formStatus = document.getElementById('cp-form-status');
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const formData = new FormData(contactForm);
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+
+      if (!name || !email || !message) {
+        formStatus.textContent = '⚠ Please complete all required transmission fields.';
+        return;
+      }
+
+      if (window.CP_WP && window.CP_WP.ajaxUrl) {
+        formStatus.textContent = '⟳ Transmitting message securely via WordPress...';
+        formData.append('action', 'cp_send_message');
+        formData.append('nonce', window.CP_WP.nonce || '');
+
+        fetch(window.CP_WP.ajaxUrl, {
+          method: 'POST',
+          body: formData
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (res) {
+            if (res && res.success) {
+              formStatus.textContent = '✓ Message transmitted. Thank you, ' + name + '!';
+              contactForm.reset();
+            } else {
+              formStatus.textContent = '⚠ Could not send via server mail — please connect directly via LinkedIn.';
+            }
+          })
+          .catch(function () {
+            formStatus.textContent = '⚠ Network error — please connect directly on LinkedIn.';
+          });
+      } else {
+        const targetEmail = contactForm.getAttribute('data-recipient') || '';
+        if (targetEmail) {
+          const subject = encodeURIComponent('Portfolio Inquiry from ' + name);
+          const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+          window.location.href = 'mailto:' + targetEmail + '?subject=' + subject + '&body=' + body;
+        }
+        formStatus.textContent =
+          '✓ Transmission queued for ' + name + '. Connect directly on LinkedIn for fastest response!';
+        contactForm.reset();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Interactive Neural Mesh Canvas (Hero Backdrop)
+     ------------------------------------------------------------------------ */
+  const canvas = document.getElementById('neural-canvas');
+  if (canvas && canvas.getContext && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    const mouse = { x: -1000, y: -1000 };
+
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      width = canvas.width = parent ? parent.clientWidth : window.innerWidth;
+      height = canvas.height = parent ? parent.clientHeight : window.innerHeight;
+      const count = Math.min(58, Math.max(24, Math.floor((width * height) / 26000)));
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 0.9
+        });
+      }
+    }
+
+    window.addEventListener('mousemove', function (e) {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    }, { passive: true });
+
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    resizeCanvas();
+
+    function renderCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      const isLight = root.getAttribute('data-theme') === 'light';
+      const dotColor = isLight ? 'rgba(2, 132, 199, 0.45)' : 'rgba(0, 240, 255, 0.55)';
+      const lineBase = isLight ? '2, 132, 199' : '56, 189, 248';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 145) {
+            const alpha = ((1 - dist / 145) * 0.22).toFixed(3);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = 'rgba(' + lineBase + ', ' + alpha + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mDist < 170) {
+          const mAlpha = ((1 - mDist / 170) * 0.35).toFixed(3);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = 'rgba(' + lineBase + ', ' + mAlpha + ')';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(renderCanvas);
+    }
+    requestAnimationFrame(renderCanvas);
+  }
+})();
