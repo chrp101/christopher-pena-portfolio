@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CP_THEME_VERSION', '1.1.0' );
+define( 'CP_THEME_VERSION', '1.2.0' );
 
 /**
  * Theme Setup
@@ -63,6 +63,14 @@ function cp_portfolio_enqueue_assets() {
 	wp_enqueue_script(
 		'cp-main-script',
 		get_template_directory_uri() . '/assets/js/main.js',
+		array(),
+		CP_THEME_VERSION,
+		true
+	);
+
+	wp_enqueue_script(
+		'cp-hologram-face',
+		get_template_directory_uri() . '/assets/js/hologram-face.js',
 		array(),
 		CP_THEME_VERSION,
 		true

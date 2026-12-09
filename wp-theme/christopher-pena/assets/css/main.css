@@ -398,6 +398,62 @@ img {
   opacity: 0.7;
 }
 
+/* 3D Mouse-Tracking Hologram Wireframe Face Stage (Anchored in Left Hero Zone) */
+.hero-hologram-stage {
+  position: absolute;
+  left: max(14px, calc((100% - var(--container-max)) / 2 - 232px));
+  top: 54%;
+  transform: translateY(-50%);
+  width: 224px;
+  height: 336px;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50% / 48%;
+  background: radial-gradient(
+    ellipse 68% 64% at 50% 48%,
+    rgba(0, 240, 255, 0.11) 0%,
+    rgba(56, 189, 248, 0.04) 55%,
+    transparent 80%
+  );
+}
+
+.hero-hologram-stage::after {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 118px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.42) 0%, rgba(99, 102, 241, 0.14) 55%, transparent 78%);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.28);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+#face-hologram-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.28));
+}
+
+@media (min-width: 1180px) and (max-width: 1710px) {
+  .hero > .container {
+    padding-left: clamp(1.5rem, calc(254px - (100vw - 1240px) / 2), 238px);
+  }
+  .hero-hologram-stage {
+    width: 210px;
+    height: 316px;
+    left: 14px;
+  }
+}
+
 .hero__grid {
   display: grid;
   grid-template-columns: 1.18fr 0.82fr;
@@ -1706,6 +1762,23 @@ img {
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1179px) {
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-hologram-stage {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 188px;
+    height: 266px;
+    margin: 0 auto 1.25rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero__grid,
   .about-grid,

@@ -60,7 +60,7 @@ $fontTitle = New-Object System.Drawing.Font("Segoe UI", 44, [System.Drawing.Font
 $fontSub   = New-Object System.Drawing.Font("Segoe UI", 20, [System.Drawing.FontStyle]::Regular)
 $fontSmall = New-Object System.Drawing.Font("Consolas", 13, [System.Drawing.FontStyle]::Regular)
 
-$g.DrawString("● WP THEME v1.1 // SENIOR QA & PORTFOLIO", $fontMono, $greenBrush, 64, 150)
+$g.DrawString("● WP THEME v1.2 // 3D HOLOGRAM & QA PORTFOLIO", $fontMono, $greenBrush, 64, 150)
 $g.DrawString("Christopher", $fontTitle, $whiteBrush, 58, 210)
 $g.DrawString("Peña", $fontTitle, $cyanBrush, 58, 278)
 $g.DrawString("Senior QA Engineer • Automation", $fontSub, $mutedBrush, 64, 375)

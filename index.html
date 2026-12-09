@@ -71,6 +71,11 @@
     <section class="hero" id="hero">
       <canvas id="neural-canvas" aria-hidden="true"></canvas>
 
+      <!-- 3D Mouse-Tracking Hologram Wireframe Face (Anchored in Left Hero Zone) -->
+      <div class="hero-hologram-stage" id="hero-hologram-stage" aria-hidden="true">
+        <canvas id="face-hologram-canvas" data-holo-src="assets/images/christopher-face-holo.png"></canvas>
+      </div>
+
       <div class="container">
         <div class="hero__grid">
           <div data-reveal="left">
@@ -123,7 +128,7 @@
                 <div class="hud-dots" aria-hidden="true">
                   <span></span><span></span><span></span>
                 </div>
-                <span>ENGINEER.TELEMETRY // v1.1</span>
+                <span>ENGINEER.TELEMETRY // v1.2</span>
               </div>
 
               <div class="hud-profile">
@@ -872,5 +877,6 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/hologram-face.js"></script>
 </body>
 </html>

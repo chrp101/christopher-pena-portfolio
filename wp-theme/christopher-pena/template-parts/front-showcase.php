@@ -45,6 +45,11 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 	<section class="hero" id="hero">
 		<canvas id="neural-canvas" aria-hidden="true"></canvas>
 
+		<!-- 3D Mouse-Tracking Hologram Wireframe Face (Anchored in Left Hero Zone) -->
+		<div class="hero-hologram-stage" id="hero-hologram-stage" aria-hidden="true">
+			<canvas id="face-hologram-canvas" data-holo-src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/christopher-face-holo.png' ); ?>"></canvas>
+		</div>
+
 		<div class="container">
 			<div class="hero__grid">
 				<div data-reveal="left">
