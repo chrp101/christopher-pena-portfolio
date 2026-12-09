@@ -1,60 +1,28 @@
-# Christopher Pena — Dynamic Modern Hi-Tech Website & WordPress Theme
+# Christopher Peña — Dynamic Modern Hi-Tech Personal Website & WordPress Theme (`v1.1.0`)
 
-Dynamic, scroll-reactive personal engineering website and ready-to-import **WordPress Theme** for **Christopher Pena**, showcasing [Quality of Life Hospice NV](https://qualityoflifehospicenv.com/) and connecting directly with [LinkedIn (`pena-christopher`)](https://www.linkedin.com/in/pena-christopher/) and [GitHub (`@chrp101`)](https://github.com/chrp101).
+Dynamic, scroll-reactive personal website and ready-to-import **WordPress Theme** for **Christopher Peña** — **Senior QA Engineer | Healthcare & Regulated Software | Test Automation, API Testing, SQL | CompTIA CIOS / Network+ / A+ Certified IT & Custom WordPress Consultant** in Las Vegas, NV.
 
-## Key Features
-
-- **Scroll-Driven 3D Portfolio Stage**: Smooth perspective-tilting browser frame highlighting **Quality of Life Hospice NV** (`https://qualityoflifehospicenv.com/`) with interactive case-study inspection tabs (*Impact*, *Architecture*, *Care UX*) and filterable project cards.
-- **Interactive Neural-Mesh Hero Canvas**: GPU-accelerated particle constellation responsive to cursor movement, paired with a 3D tilt Holographic Architect HUD card and typewriter role indicator.
-- **Live Scroll Telemetry**: Fixed top laser scroll-progress bar, live scroll depth percentage HUD (`DEPTH // 00%–100%`), section scroll-spy navigation, staggered scroll reveals, animated metric counters, and a scroll-filling fiber-optic experience timeline.
-- **Interactive Bio Terminal & Dark/Light HUD Mode**: Switchable CLI profile tabs (`whoami`, `stack`, `endpoints`) and persistent Dark Cyber / Light Glass theme switcher.
-- **1-Click Installable WordPress Theme**: Native WordPress theme (`wp-theme/christopher-pena/` & `dist/christopher-pena-wp-theme.zip`) with **WordPress Live Customizer** controls (`Appearance → Customize → Christopher Pena Portfolio Settings`) to edit bio, LinkedIn/GitHub URLs, portfolio details, and experience timeline entries directly in WP Admin.
+- **Featured Live Portfolio:** [Quality of Life Hospice NV (`qualityoflifehospicenv.com`)](https://qualityoflifehospicenv.com/)
+- **LinkedIn:** [linkedin.com/in/pena-christopher](https://www.linkedin.com/in/pena-christopher/)
+- **GitHub:** [github.com/chrp101](https://github.com/chrp101)
 
 ---
 
-## Repository Structure
+## Highlights & Dynamic Scroll Features
 
-```text
-christopher-pena-portfolio/
-├── index.html                           # Standalone preview & GitHub Pages entry point
-├── assets/                              # Shared CSS, JS, and portfolio imagery
-│   ├── css/main.css
-│   ├── js/main.js
-│   └── images/
-│       ├── favicon.svg
-│       └── qol-hospice-preview.png
-├── wp-theme/
-│   └── christopher-pena/                # Native WordPress Theme source
-│       ├── style.css
-│       ├── functions.php                # Asset enqueues, Customizer & AJAX contact form
-│       ├── header.php
-│       ├── footer.php
-│       ├── front-page.php
-│       ├── index.php
-│       ├── page.php
-│       ├── single.php
-│       ├── screenshot.png               # 1200x900 WP Theme preview thumbnail
-│       └── template-parts/
-│           └── front-showcase.php
-├── dist/
-│   └── christopher-pena-wp-theme.zip    # Ready-to-upload WordPress Theme ZIP
-└── scripts/
-    └── package-theme.ps1                # Syncs assets & builds POSIX-safe WP Theme ZIP
-```
-
----
+- **Scroll-Driven 3D Portfolio Stage**: Perspective-tilting browser frame showcasing **Quality of Life Hospice NV** (custom WordPress theme built from scratch, infrastructure recovery, HIPAA security & compliance audit, and technical SEO) plus filterable deliverables across **Passport Technology**, **LabExpress Corp.**, and **PatchPulse**.
+- **Complete Career Timeline & Quantified Impact**: Fiber-optic scroll-filling timeline covering **Quality of Life Hospice**, **LabExpress Corp.**, **Passport Technology**, **GN ReSound**, and enterprise QA foundations (**Headstrong / Macquarie**, **Branders.com**, **Unisys**, **Citiphil / Citibank**).
+- **Certifications, Cloud Training & Education Grid**: CompTIA **CIOS**, **Network+ (`N10-009`)**, **A+ (`220-1201 / 220-1202`)**, active **AWS & CCNA** track at Asher College, and **B.S. / A.S. in Computer Science (Computational Science)**.
+- **Interactive CLI Profile Console & Neural Canvas**: Switchable terminal tabs (`whoami`, `stack`, `certs`, `contact`), cursor-reactive neural particle mesh, 3D tilt HUD telemetry card, and Dark Cyber / Light Glass theme switcher.
+- **1-Click Installable WordPress Theme**: Upload [`dist/christopher-pena-wp-theme.zip`](dist/christopher-pena-wp-theme.zip) under **Appearance → Themes → Add New Theme → Upload Theme → Activate**, with **Live Customizer** controls under **Appearance → Customize → Christopher Peña Portfolio Settings**.
 
 ## Importing into WordPress
 
-1. Log in to your WordPress Admin Dashboard (`/wp-admin`).
-2. Navigate to **Appearance → Themes → Add New Theme → Upload Theme**.
-3. Choose [`dist/christopher-pena-wp-theme.zip`](dist/christopher-pena-wp-theme.zip) and click **Install Now**.
-4. Click **Activate** — your homepage immediately renders the full dynamic hi-tech portfolio!
-5. To customize any LinkedIn career entry, headline, role list, or link without touching code, open **Appearance → Customize → Christopher Pena Portfolio Settings**.
+1. Open WordPress Admin (`/wp-admin`) → **Appearance → Themes → Add New Theme → Upload Theme**.
+2. Select [`dist/christopher-pena-wp-theme.zip`](dist/christopher-pena-wp-theme.zip) and click **Install Now** → **Activate**.
+3. Customize headlines, contact info, or featured screenshot anytime via **Appearance → Customize → Christopher Peña Portfolio Settings**.
 
 ## Rebuilding the WordPress Theme ZIP
-
-After editing `assets/` or `wp-theme/christopher-pena/`, run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\package-theme.ps1

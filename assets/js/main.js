@@ -239,10 +239,10 @@
   const roles = (window.CP_CONFIG && Array.isArray(window.CP_CONFIG.roles) && window.CP_CONFIG.roles.length)
     ? window.CP_CONFIG.roles
     : [
-        'Web & WordPress Platform Architect',
-        'Full-Stack & AI Workflow Builder',
-        'Digital Healthcare UX Engineer',
-        'Performance & Automation Specialist'
+        'Senior Software QA & Automation Engineer',
+        'Python · Selenium · Pytest · API Testing · SQL',
+        'Regulated Healthcare & Gaming Software QA',
+        'IT Operations & Custom WordPress Developer'
       ];
 
   if (roleTarget && !prefersReducedMotion) {
@@ -291,30 +291,39 @@
       cmd: 'whoami --profile --json',
       out:
         '{\n' +
-        '  "name": "Christopher Pena",\n' +
-        '  "focus": ["WordPress Architecture", "Full-Stack Web", "AI & Desktop Automation"],\n' +
-        '  "featured_production": "https://qualityoflifehospicenv.com/",\n' +
-        '  "linkedin": "https://www.linkedin.com/in/pena-christopher/",\n' +
-        '  "github": "https://github.com/chrp101",\n' +
-        '  "status": "Building fast, accessible, high-trust digital systems"\n' +
+        '  "name": "Christopher Peña",\n' +
+        '  "title": "Senior QA Engineer | IT & Web Consultant",\n' +
+        '  "location": "Las Vegas, NV (Remote US / Hybrid / On-Site)",\n' +
+        '  "experience": "10+ yrs QA (6+ yrs Medical-Device, 2 yrs Gaming, HIPAA IT)",\n' +
+        '  "leadership": "Led & mentored team of 6 QA engineers",\n' +
+        '  "work_auth": "US Citizen — No sponsorship required"\n' +
         '}'
     },
     stack: {
-      cmd: 'stack --inspect --production',
+      cmd: 'stack --inspect --verified',
       out:
-        '▸ CMS & Web:     WordPress 7.x, Custom PHP Themes, Elementor Pro, REST API\n' +
-        '▸ Frontend:      HTML5, Modern CSS3, Vanilla ES6+, Scroll & Canvas Motion\n' +
-        '▸ Optimization:  LiteSpeed UCSS, Core Web Vitals, Technical SEO, Schema\n' +
-        '▸ Compliance:    WCAG / Ally Accessibility, Bilingual EN/ES, Privacy UX\n' +
-        '▸ Systems & AI:  C# / .NET 8 WPF, PowerShell, Git, AI-Augmented Workflows'
+        '▸ Automation:    Python, Selenium (70%+ suites automated), Pytest, Cypress, Playwright\n' +
+        '▸ API & Data:    Postman REST APIs, JSON, SQL (Oracle, MySQL), OAuth / SAML / SSO\n' +
+        '▸ CI/CD & Ops:   GitHub Actions, Jenkins, Jira, Linux, VM Parallel Test Labs, VPN/NMS\n' +
+        '▸ Web & CMS:     Custom WordPress Themes, PHP, HTML/CSS/JS, Technical SEO & Audits\n' +
+        '▸ Regulated QA:  FDA Medical Hearing-Device, Casino/Gaming, HIPAA Healthcare IT'
+    },
+    certs: {
+      cmd: 'certs --list --verify',
+      out:
+        '✓ CompTIA IT Operations Specialist (CIOS) [Oct 2026]\n' +
+        '✓ CompTIA Network+ Certified (N10-009)    [Valid thru Oct 2029]\n' +
+        '✓ CompTIA A+ Certified (220-1201 / 1202)  [Valid thru Jun 2029]\n' +
+        '⟳ In Progress (Asher College): AWS CCP, AWS SAA, CCNA, Security+, Linux+\n' +
+        '🎓 B.S. in Computer Science — Computer Systems Specialist Inc.'
     },
     links: {
       cmd: 'network --verify-endpoints',
       out:
-        '[200 OK] Portfolio  → https://qualityoflifehospicenv.com/\n' +
-        '[LINKED] LinkedIn   → https://www.linkedin.com/in/pena-christopher/\n' +
-        '[ACTIVE] GitHub     → https://github.com/chrp101\n' +
-        '[READY]  WP Theme   → Native WordPress Theme & Customizer Enabled'
+        '[EMAIL]   pena.christopher@gmail.com | [TEL] 630-825-5043\n' +
+        '[200 OK]  Portfolio → https://qualityoflifehospicenv.com/\n' +
+        '[PROFILE] LinkedIn  → https://www.linkedin.com/in/pena-christopher/\n' +
+        '[CODE]    GitHub    → https://github.com/chrp101'
     }
   };
 

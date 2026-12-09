@@ -60,15 +60,15 @@ $fontTitle = New-Object System.Drawing.Font("Segoe UI", 44, [System.Drawing.Font
 $fontSub   = New-Object System.Drawing.Font("Segoe UI", 20, [System.Drawing.FontStyle]::Regular)
 $fontSmall = New-Object System.Drawing.Font("Consolas", 13, [System.Drawing.FontStyle]::Regular)
 
-$g.DrawString("● WP THEME v1.0 // HI-TECH PORTFOLIO", $fontMono, $greenBrush, 64, 150)
+$g.DrawString("● WP THEME v1.1 // SENIOR QA & PORTFOLIO", $fontMono, $greenBrush, 64, 150)
 $g.DrawString("Christopher", $fontTitle, $whiteBrush, 58, 210)
-$g.DrawString("Pena", $fontTitle, $cyanBrush, 58, 278)
-$g.DrawString("Dynamic Scroll-Reactive", $fontSub, $mutedBrush, 64, 375)
-$g.DrawString("Personal Website & Portfolio", $fontSub, $mutedBrush, 64, 412)
-$g.DrawString("▸ 3D Scroll Portfolio Stage", $fontSmall, $cyanBrush, 64, 490)
-$g.DrawString("▸ Neural Mesh Canvas Hero", $fontSmall, $cyanBrush, 64, 524)
-$g.DrawString("▸ Live WP Customizer Controls", $fontSmall, $cyanBrush, 64, 558)
-$g.DrawString("▸ Dark / Light HUD Theme Mode", $fontSmall, $cyanBrush, 64, 592)
+$g.DrawString("Peña", $fontTitle, $cyanBrush, 58, 278)
+$g.DrawString("Senior QA Engineer • Automation", $fontSub, $mutedBrush, 64, 375)
+$g.DrawString("Healthcare IT & Custom WordPress", $fontSub, $mutedBrush, 64, 412)
+$g.DrawString("▸ Python • Selenium • Pytest • SQL", $fontSmall, $cyanBrush, 64, 490)
+$g.DrawString("▸ 3D Scroll Portfolio Stage", $fontSmall, $cyanBrush, 64, 524)
+$g.DrawString("▸ CompTIA CIOS • Network+ • A+", $fontSmall, $cyanBrush, 64, 558)
+$g.DrawString("▸ Live WP Customizer Controls", $fontSmall, $cyanBrush, 64, 592)
 
 # Composite portfolio screenshot card on right
 $previewImgPath = Join-Path $themeDir "assets\images\qol-hospice-preview.png"

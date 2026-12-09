@@ -1,6 +1,6 @@
 <?php
 /**
- * Christopher Pena HiTech Portfolio — Theme Functions & Customizer
+ * Christopher Peña HiTech Portfolio — Theme Functions & Customizer (v1.1.0)
  *
  * @package Christopher_Pena_Portfolio
  */
@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CP_THEME_VERSION', '1.0.0' );
+define( 'CP_THEME_VERSION', '1.1.0' );
 
 /**
  * Theme Setup
@@ -70,7 +70,7 @@ function cp_portfolio_enqueue_assets() {
 
 	$roles_raw = get_theme_mod(
 		'cp_hero_roles',
-		'Web & WordPress Platform Architect, Full-Stack & AI Workflow Builder, Digital Healthcare UX Engineer, Performance & Automation Specialist'
+		'Senior Software QA & Automation Engineer, Python · Selenium · Pytest · API Testing · SQL, Regulated Healthcare & Gaming Software QA, IT Operations & Custom WordPress Developer'
 	);
 	$roles_arr = array_values( array_filter( array_map( 'trim', explode( ',', $roles_raw ) ) ) );
 
@@ -105,14 +105,14 @@ function cp_section_url( $hash ) {
 }
 
 /**
- * WordPress Live Customizer Settings (Edit LinkedIn, Bio, Portfolio & Timeline in WP Admin)
+ * WordPress Live Customizer Settings
  */
 function cp_portfolio_customize_register( $wp_customize ) {
 	$wp_customize->add_panel(
 		'cp_portfolio_panel',
 		array(
-			'title'       => __( 'Christopher Pena Portfolio Settings', 'christopher-pena' ),
-			'description' => __( 'Customize your hero headline, LinkedIn & GitHub links, featured portfolio showcase, and experience timeline.', 'christopher-pena' ),
+			'title'       => __( 'Christopher Peña Portfolio Settings', 'christopher-pena' ),
+			'description' => __( 'Customize your hero headline, contact details, LinkedIn & GitHub links, featured portfolio showcase, and career timeline.', 'christopher-pena' ),
 			'priority'    => 25,
 		)
 	);
@@ -127,11 +127,11 @@ function cp_portfolio_customize_register( $wp_customize ) {
 	);
 
 	$hero_fields = array(
-		'cp_status_badge' => array( 'Status Telemetry Badge', 'SYSTEM ONLINE // OPEN FOR ARCHITECTURE & ENGINEERING', 'sanitize_text_field', 'text' ),
-		'cp_full_name'    => array( 'Display Name', 'Christopher Pena', 'sanitize_text_field', 'text' ),
+		'cp_status_badge' => array( 'Status Telemetry Badge', 'LAS VEGAS, NV // OPEN TO REMOTE (US), HYBRID & ON-SITE', 'sanitize_text_field', 'text' ),
+		'cp_full_name'    => array( 'Display Name', 'Christopher Peña', 'sanitize_text_field', 'text' ),
 		'cp_monogram'     => array( 'Monogram Initials', 'CP', 'sanitize_text_field', 'text' ),
-		'cp_hero_roles'   => array( 'Typewriter Roles (comma-separated)', 'Web & WordPress Platform Architect, Full-Stack & AI Workflow Builder, Digital Healthcare UX Engineer, Performance & Automation Specialist', 'sanitize_text_field', 'textarea' ),
-		'cp_hero_lead'    => array( 'Hero Bio Summary', 'Architecting high-performance web ecosystems, accessible healthcare digital experiences, custom WordPress platforms, and intelligent software automation engineered for reliability, speed, and human trust.', 'sanitize_textarea_field', 'textarea' ),
+		'cp_hero_roles'   => array( 'Typewriter Roles (comma-separated)', 'Senior Software QA & Automation Engineer, Python · Selenium · Pytest · API Testing · SQL, Regulated Healthcare & Gaming Software QA, IT Operations & Custom WordPress Developer', 'sanitize_text_field', 'textarea' ),
+		'cp_hero_lead'    => array( 'Hero Bio Summary', 'Senior QA Engineer with 10+ years of software quality assurance across regulated medical hearing-device and casino/gaming systems—automating 70%+ of manual suites in Python & Selenium, validating REST APIs & SQL backends, leading QA teams, and delivering HIPAA-compliant IT infrastructure & custom WordPress platforms.', 'sanitize_textarea_field', 'textarea' ),
 	);
 
 	foreach ( $hero_fields as $id => $cfg ) {
@@ -152,20 +152,21 @@ function cp_portfolio_customize_register( $wp_customize ) {
 		);
 	}
 
-	/* 2. LinkedIn, Portfolio & Social Endpoints */
+	/* 2. Contact, LinkedIn, Portfolio & Social Endpoints */
 	$wp_customize->add_section(
 		'cp_section_links',
 		array(
-			'title' => __( '2. LinkedIn, Portfolio & Links', 'christopher-pena' ),
+			'title' => __( '2. Contact, LinkedIn & Links', 'christopher-pena' ),
 			'panel' => 'cp_portfolio_panel',
 		)
 	);
 
 	$link_fields = array(
+		'cp_contact_email' => array( 'Direct Email & Form Recipient', 'pena.christopher@gmail.com', 'sanitize_email', 'email' ),
+		'cp_contact_phone' => array( 'Phone Number', '630-825-5043', 'sanitize_text_field', 'text' ),
 		'cp_linkedin_url'  => array( 'LinkedIn Profile URL', 'https://www.linkedin.com/in/pena-christopher/', 'esc_url_raw', 'url' ),
 		'cp_portfolio_url' => array( 'Featured Portfolio Live URL', 'https://qualityoflifehospicenv.com/', 'esc_url_raw', 'url' ),
 		'cp_github_url'    => array( 'GitHub Profile URL', 'https://github.com/chrp101', 'esc_url_raw', 'url' ),
-		'cp_contact_email' => array( 'Contact Form Recipient Email (blank uses Admin Email)', '', 'sanitize_email', 'email' ),
 	);
 
 	foreach ( $link_fields as $id => $cfg ) {
@@ -214,7 +215,7 @@ function cp_portfolio_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'cp_featured_desc',
 		array(
-			'default'           => 'Full-scale digital platform for a Medicare-certified hospice care provider serving families and referring physicians across the Las Vegas Valley (Las Vegas, Henderson, Summerlin, and North Las Vegas).',
+			'default'           => 'Designed and built a custom WordPress presence for a Medicare-certified, HIPAA-regulated hospice provider serving patients, families, and referring physicians across the Las Vegas Valley.',
 			'sanitize_callback' => 'sanitize_textarea_field',
 		)
 	);
@@ -245,57 +246,6 @@ function cp_portfolio_customize_register( $wp_customize ) {
 			)
 		)
 	);
-
-	/* 4. Experience & LinkedIn Timeline */
-	$wp_customize->add_section(
-		'cp_section_timeline',
-		array(
-			'title' => __( '4. Experience & LinkedIn Timeline', 'christopher-pena' ),
-			'panel' => 'cp_portfolio_panel',
-		)
-	);
-
-	$timeline_defaults = array(
-		1 => array(
-			'period' => 'FEATURED PRODUCTION',
-			'org'    => 'Las Vegas, NV • Healthcare Web',
-			'title'  => 'Web Platform Architecture — Quality of Life Hospice NV',
-			'desc'   => 'Delivered and optimized qualityoflifehospicenv.com—integrating responsive WordPress & Elementor design, custom LiteSpeed UCSS performance stylesheets, bilingual English/Spanish care resources, accessibility widgets, and streamlined family/physician referral workflows.',
-		),
-		2 => array(
-			'period' => 'SYSTEMS & AI ENGINEERING',
-			'org'    => 'GitHub @chrp101',
-			'title'  => 'Full-Stack Web, Custom WP Themes & Desktop Automation',
-			'desc'   => 'Building modern portable WordPress themes, AI-augmented developer workflows, and native Windows 11 utilities such as PatchPulse (.NET 8 WPF) for automated software and OS lifecycle management.',
-		),
-		3 => array(
-			'period' => 'VERIFIED PROFILE',
-			'org'    => 'linkedin.com/in/pena-christopher',
-			'title'  => 'Complete Work History, Education & Network on LinkedIn',
-			'desc'   => 'View complete role history, certifications, recommendations, and direct messaging on LinkedIn.',
-		),
-	);
-
-	foreach ( $timeline_defaults as $idx => $item ) {
-		foreach ( $item as $field => $default_val ) {
-			$setting_id = "cp_tl_{$idx}_{$field}";
-			$wp_customize->add_setting(
-				$setting_id,
-				array(
-					'default'           => $default_val,
-					'sanitize_callback' => ( 'desc' === $field ) ? 'sanitize_textarea_field' : 'sanitize_text_field',
-				)
-			);
-			$wp_customize->add_control(
-				$setting_id,
-				array(
-					'label'   => sprintf( 'Entry %d — %s', $idx, ucfirst( $field ) ),
-					'section' => 'cp_section_timeline',
-					'type'    => ( 'desc' === $field ) ? 'textarea' : 'text',
-				)
-			);
-		}
-	}
 }
 add_action( 'customize_register', 'cp_portfolio_customize_register' );
 
@@ -314,7 +264,7 @@ function cp_portfolio_handle_contact() {
 		wp_send_json_error( array( 'message' => 'Invalid input fields.' ), 400 );
 	}
 
-	$recipient = get_theme_mod( 'cp_contact_email', '' );
+	$recipient = get_theme_mod( 'cp_contact_email', 'pena.christopher@gmail.com' );
 	if ( empty( $recipient ) || ! is_email( $recipient ) ) {
 		$recipient = get_option( 'admin_email' );
 	}

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$cp_name         = get_theme_mod( 'cp_full_name', 'Christopher Pena' );
+$cp_name         = get_theme_mod( 'cp_full_name', 'Christopher Peña' );
 $cp_monogram     = get_theme_mod( 'cp_monogram', 'CP' );
 $cp_linkedin_url = get_theme_mod( 'cp_linkedin_url', 'https://www.linkedin.com/in/pena-christopher/' );
 ?>
@@ -60,9 +60,9 @@ $cp_linkedin_url = get_theme_mod( 'cp_linkedin_url', 'https://www.linkedin.com/i
 				<ul>
 					<li><a href="<?php echo esc_url( cp_section_url( 'about' ) ); ?>">About</a></li>
 					<li><a href="<?php echo esc_url( cp_section_url( 'portfolio' ) ); ?>">Portfolio</a></li>
-					<li><a href="<?php echo esc_url( cp_section_url( 'capabilities' ) ); ?>">Capabilities</a></li>
 					<li><a href="<?php echo esc_url( cp_section_url( 'journey' ) ); ?>">Experience</a></li>
-					<li><a href="<?php echo esc_url( cp_section_url( 'stack' ) ); ?>">Tech Stack</a></li>
+					<li><a href="<?php echo esc_url( cp_section_url( 'credentials' ) ); ?>">Certifications</a></li>
+					<li><a href="<?php echo esc_url( cp_section_url( 'stack' ) ); ?>">Skills</a></li>
 					<li><a href="<?php echo esc_url( cp_section_url( 'contact' ) ); ?>">Contact</a></li>
 				</ul>
 				<?php
