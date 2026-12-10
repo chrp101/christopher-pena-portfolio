@@ -388,29 +388,6 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 						<a href="#journey" class="project-card__link">See Experience Breakdown ↓</a>
 					</div>
 				</article>
-
-				<article class="spotlight-card project-card" data-category="qa" data-reveal="scale" data-delay="160">
-					<div>
-						<div class="project-card__top">
-							<span class="project-card__cat">Open-Source Systems Automation</span>
-							<span class="tech-chip">GitHub</span>
-						</div>
-						<h3 class="project-card__title">PatchPulse — Windows 11 Update Automation</h3>
-						<p class="project-card__desc">
-							Native Windows 11 desktop automation dashboard built with .NET 8 WPF integrating Winget application updates, Windows Update Agent COM APIs, system tray telemetry, and scheduled reboot policies.
-						</p>
-					</div>
-					<div>
-						<div class="tag-cloud">
-							<span class="tech-chip">C# / .NET 8</span>
-							<span class="tech-chip">WPF Desktop</span>
-							<span class="tech-chip">Systems Automation</span>
-						</div>
-						<a href="<?php echo esc_url( trailingslashit( $cp_github_url ) . 'PatchPulse' ); ?>" target="_blank" rel="noopener noreferrer" class="project-card__link">
-							View Repository on GitHub ↗
-						</a>
-					</div>
-				</article>
 			</div>
 		</div>
 	</section>
