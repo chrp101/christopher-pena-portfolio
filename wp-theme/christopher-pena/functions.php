@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CP_THEME_VERSION', '1.3.1' );
+define( 'CP_THEME_VERSION', '1.4.0' );
 
 /**
  * Theme Setup
@@ -175,6 +175,7 @@ function cp_portfolio_customize_register( $wp_customize ) {
 		'cp_linkedin_url'  => array( 'LinkedIn Profile URL', 'https://www.linkedin.com/in/pena-christopher/', 'esc_url_raw', 'url' ),
 		'cp_portfolio_url' => array( 'Featured Portfolio Live URL', 'https://qualityoflifehospicenv.com/', 'esc_url_raw', 'url' ),
 		'cp_github_url'    => array( 'GitHub Profile URL', 'https://github.com/chrp101', 'esc_url_raw', 'url' ),
+		'cp_resume_url'    => array( 'Custom Resume PDF URL (Optional — defaults to bundled executive PDF)', '', 'esc_url_raw', 'url' ),
 	);
 
 	foreach ( $link_fields as $id => $cfg ) {

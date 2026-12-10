@@ -1610,6 +1610,324 @@ body.admin-bar .hero-hologram-stage {
 }
 
 /* Certifications & Education Grid */
+.cert-showcase-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-glow);
+}
+
+.cert-showcase-banner__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  letter-spacing: 0.04em;
+}
+
+.cert-showcase-banner__verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
+
+.cert-showcase-banner__verify:hover {
+  text-decoration: underline;
+}
+
+.cert-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.cert-frame-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.05rem;
+}
+
+.cert-frame__preview {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  aspect-ratio: 11 / 8.5;
+  cursor: zoom-in;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.cert-frame__preview:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 18px 36px rgba(0, 240, 255, 0.2);
+}
+
+.cert-frame__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cert-frame__zoom-pill {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 12, 26, 0.86);
+  color: #f8fafc;
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  font-size: 0.72rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.cert-frame__code {
+  margin-top: 0.45rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+[data-theme="light"] .cert-frame__code {
+  background: rgba(241, 245, 249, 0.9);
+}
+
+.cert-frame__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cert-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--accent-cyan);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cert-action-link:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.16);
+}
+
+/* Dedicated Executive Resume Section */
+.resume-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.resume-cta-card {
+  padding: 2.25rem;
+}
+
+.resume-cta__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--accent-emerald);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.resume-cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+}
+
+.resume-cta__desc {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  margin-bottom: 1.35rem;
+}
+
+.resume-highlights {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 1rem;
+  margin-bottom: 1.65rem;
+}
+
+.resume-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.resume-highlights li span {
+  color: var(--accent-emerald);
+  font-weight: 700;
+}
+
+.resume-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.resume-preview-card {
+  padding: 1.15rem;
+}
+
+.resume-preview__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.resume-preview__sheet {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-bright);
+  background: #ffffff;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  cursor: zoom-in;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resume-preview__sheet:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px rgba(0, 240, 255, 0.22);
+}
+
+.resume-preview__sheet img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fullscreen Certificate & Resume Lightbox Modal */
+.cp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background: rgba(4, 7, 17, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.cp-lightbox.is-open {
+  display: flex;
+}
+
+.cp-lightbox__dialog {
+  position: relative;
+  max-width: 1040px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.cp-lightbox__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cp-lightbox__title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.cp-lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cp-lightbox__body {
+  padding: 1rem;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 7, 17, 0.55);
+}
+
+.cp-lightbox__body img {
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
 .creds-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1904,8 +2222,13 @@ body.admin-bar .hero-hologram-stage {
   .hero__grid,
   .about-grid,
   .showcase-grid,
+  .resume-showcase-grid,
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cert-showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .metrics-row {
@@ -1963,6 +2286,8 @@ body.admin-bar .hero-hologram-stage {
   .bento-grid,
   .stack-grid,
   .creds-grid,
+  .cert-showcase-grid,
+  .resume-highlights,
   .form-grid,
   .metrics-row {
     grid-template-columns: 1fr;

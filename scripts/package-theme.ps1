@@ -18,14 +18,28 @@ if ($styleCssContent -match '(?m)^Version:\s*([0-9]+\.[0-9]+\.[0-9]+)') {
 
 New-Item -ItemType Directory -Force -Path $distDir | Out-Null
 Get-ChildItem -Path $distDir -Filter "christopher-pena-wp-theme*.zip" -ErrorAction SilentlyContinue | Remove-Item -Force
+Get-ChildItem -Path $distDir -Filter "christopher-pena-resume-v*.pdf" -ErrorAction SilentlyContinue | Remove-Item -Force
 
 $zipPath = Join-Path $distDir "christopher-pena-wp-theme-v$themeVersion.zip"
 
-# 1. Sync shared assets from root /assets into wp-theme/christopher-pena/assets
-Write-Host "[1/3] Syncing shared assets into WordPress theme..."
+# 1. Sync shared assets (CSS, JS, images/certs, and versioned PDFs) from root /assets into wp-theme
+Write-Host "[1/3] Syncing shared assets & versioned PDFs into WordPress theme..."
+New-Item -ItemType Directory -Force -Path (Join-Path $themeDir "assets\css") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $themeDir "assets\js") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $themeDir "assets\images\certs") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $themeDir "assets\docs") | Out-Null
+
+Get-ChildItem -Path (Join-Path $themeDir "assets\docs") -Filter "*.pdf" -ErrorAction SilentlyContinue | Remove-Item -Force
+
 Copy-Item (Join-Path $repoRoot "assets\css\*")    (Join-Path $themeDir "assets\css")    -Force
 Copy-Item (Join-Path $repoRoot "assets\js\*")     (Join-Path $themeDir "assets\js")     -Force
-Copy-Item (Join-Path $repoRoot "assets\images\*") (Join-Path $themeDir "assets\images") -Force
+Copy-Item (Join-Path $repoRoot "assets\images\*") (Join-Path $themeDir "assets\images") -Recurse -Force
+Copy-Item (Join-Path $repoRoot "assets\docs\*-v$themeVersion.pdf") (Join-Path $themeDir "assets\docs") -Force
+
+$resumeSrc = Join-Path $repoRoot "assets\docs\christopher-pena-resume-v$themeVersion.pdf"
+if (Test-Path $resumeSrc) {
+    Copy-Item $resumeSrc (Join-Path $distDir "christopher-pena-resume-v$themeVersion.pdf") -Force
+}
 
 # 2. Generate 1200x900 WordPress Theme Screenshot (screenshot.png)
 Write-Host "[2/3] Generating 1200x900 WordPress theme screenshot.png..."

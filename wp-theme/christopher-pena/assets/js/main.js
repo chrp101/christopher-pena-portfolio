@@ -330,11 +330,11 @@
         '▸ Regulated QA:  FDA Medical Hearing-Device, Casino/Gaming, HIPAA Healthcare IT'
     },
     certs: {
-      cmd: 'certs --list --verify',
+      cmd: 'certs --list --verify --id COMP001023023608',
       out:
-        '✓ CompTIA IT Operations Specialist (CIOS) [Oct 2026]\n' +
-        '✓ CompTIA Network+ Certified (N10-009)    [Valid thru Oct 2029]\n' +
-        '✓ CompTIA A+ Certified (220-1201 / 1202)  [Valid thru Jun 2029]\n' +
+        '✓ CompTIA IT Operations Specialist (CIOS) [Issued Oct 16, 2026]\n' +
+        '✓ CompTIA Network+ Certified (N10-009)    [Valid thru Oct 16, 2029]\n' +
+        '✓ CompTIA A+ Certified (220-1201 / 1202)  [Valid thru Oct 16, 2029]\n' +
         '⟳ In Progress (Asher College): AWS CCP, AWS SAA, CCNA, Security+, Linux+\n' +
         '🎓 B.S. in Computer Science — Computer Systems Specialist Inc.'
     },
@@ -538,4 +538,70 @@
     }
     requestAnimationFrame(renderCanvas);
   }
+
+  /* ------------------------------------------------------------------------
+     11. Fullscreen Certificate & Resume Document Lightbox Modal
+     ------------------------------------------------------------------------ */
+  const lightbox = document.getElementById('cp-lightbox');
+  const lightboxImg = document.getElementById('cp-lightbox-img');
+  const lightboxTitle = document.getElementById('cp-lightbox-title');
+  const lightboxPdf = document.getElementById('cp-lightbox-pdf');
+  const lightboxClose = document.getElementById('cp-lightbox-close');
+
+  function openLightbox(imgSrc, titleText, pdfHref) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = imgSrc;
+    lightboxImg.alt = titleText || 'Credential Document Preview';
+    if (lightboxTitle) {
+      lightboxTitle.textContent = titleText || 'Official Document Preview';
+    }
+    if (lightboxPdf) {
+      if (pdfHref) {
+        lightboxPdf.href = pdfHref;
+        lightboxPdf.style.display = 'inline-flex';
+      } else {
+        lightboxPdf.style.display = 'none';
+      }
+    }
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-lightbox-src]').forEach(function (trigger) {
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      const src = trigger.getAttribute('data-lightbox-src');
+      const title = trigger.getAttribute('data-lightbox-title') || '';
+      const pdf = trigger.getAttribute('data-lightbox-pdf') || '';
+      if (src) {
+        openLightbox(src, title, pdf);
+      }
+    });
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('is-open')) {
+      closeLightbox();
+    }
+  });
 })();

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Christopher Peña — Senior QA Engineer Resume</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 8.5in;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Segoe UI", Calibri, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: 8.5in;
+      height: 11in;
+      padding: 0.36in 0.48in 0.30in;
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* Top Brand Accent Strip (matches website cyber-navy + cyan-indigo palette) */
+    .top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #070c1a 0%, #0284c7 45%, #4f46e5 80%, #059669 100%);
+    }
+
+    /* Executive Header */
+    .resume-header {
+      background: #0b1329;
+      color: #f8fafc;
+      margin: -0.36in -0.48in 0.13in;
+      padding: 0.25in 0.48in 0.18in;
+      border-bottom: 3px solid #0284c7;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .name {
+      font-size: 21.5pt;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.06;
+      color: #ffffff;
+    }
+
+    .name-accent {
+      color: #38bdf8;
+    }
+
+    .headline {
+      margin-top: 4px;
+      font-size: 9.3pt;
+      font-weight: 600;
+      color: #bae6fd;
+      letter-spacing: 0.1px;
+    }
+
+    .subheadline {
+      margin-top: 2px;
+      font-size: 8.2pt;
+      color: #cbd5e1;
+    }
+
+    .badge-pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 7.6pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .contact-bar {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 13px;
+      font-size: 8.15pt;
+      color: #e2e8f0;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .contact-dot {
+      color: #38bdf8;
+      font-size: 7pt;
+    }
+
+    .contact-link {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    /* Impact Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .metric-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #0284c7;
+      border-radius: 5px;
+      padding: 5px 8px;
+    }
+
+    .metric-val {
+      font-size: 11.2pt;
+      font-weight: 700;
+      color: #0b1329;
+      line-height: 1.1;
+    }
+
+    .metric-lbl {
+      font-size: 7.2pt;
+      color: #475569;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-top: 1px;
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 9.5px;
+    }
+
+    .section-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.85px;
+      color: #0b1329;
+      border-bottom: 1.5px solid #0284c7;
+      padding-bottom: 2.5px;
+      margin-bottom: 5.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-tag {
+      font-size: 7.3pt;
+      font-weight: 600;
+      color: #0284c7;
+      letter-spacing: 0.5px;
+    }
+
+    .summary-text {
+      font-size: 8.65pt;
+      color: #1e293b;
+      line-height: 1.38;
+      text-align: left;
+    }
+
+    /* Core Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 12px;
+    }
+
+    .skill-group {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 5px 8px;
+    }
+
+    .skill-cat {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #0369a1;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      margin-bottom: 1.5px;
+    }
+
+    .skill-list {
+      font-size: 8.3pt;
+      color: #1e293b;
+      line-height: 1.32;
+    }
+
+    /* Experience Items */
+    .job {
+      margin-bottom: 7.5px;
+    }
+
+    .job:last-child {
+      margin-bottom: 0;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .job-role {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .job-dates {
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: #0369a1;
+      white-space: nowrap;
+    }
+
+    .job-org {
+      font-size: 8.4pt;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 2.5px;
+    }
+
+    .bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 11px;
+      margin-bottom: 1.8px;
+      font-size: 8.5pt;
+      color: #1e293b;
+      line-height: 1.32;
+    }
+
+    .bullets li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #0284c7;
+      font-weight: 700;
+    }
+
+    .bullets strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* Sabbatical / Note Bar */
+    .career-note {
+      background: #f8fafc;
+      border-left: 2.5px solid #64748b;
+      padding: 4.5px 9px;
+      margin: 6px 0 9px;
+      font-size: 8.35pt;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Page 2 Running Header */
+    .page2-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid #cbd5e1;
+      font-size: 8.4pt;
+      color: #475569;
+    }
+
+    .page2-name {
+      font-weight: 700;
+      color: #0b1329;
+      font-size: 9.5pt;
+    }
+
+    /* Certifications Cards on Page 2 */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 12px;
+    }
+
+    .cert-box {
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #059669;
+      background: #f8fafc;
+      border-radius: 5px;
+      padding: 6.5px 9px;
+    }
+
+    .cert-box.in-progress {
+      border-left-color: #4f46e5;
+    }
+
+    .cert-name {
+      font-size: 8.95pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cert-meta {
+      font-size: 7.95pt;
+      color: #047857;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .cert-box.in-progress .cert-meta {
+      color: #4338ca;
+    }
+
+    .cert-detail {
+      font-size: 7.85pt;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.32;
+    }
+
+    /* Education & Two-Column Bottom */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .edu-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 7px 10px;
+    }
+
+    .edu-degree {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .edu-school {
+      font-size: 8.35pt;
+      color: #334155;
+      margin-top: 1px;
+    }
+
+    .edu-year {
+      font-size: 7.9pt;
+      color: #0369a1;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .footer-bar {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.8pt;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       PAGE 1
+       ====================================================================== -->
+  <div class="page">
+    <div class="resume-header">
+      <div class="header-top">
+        <div>
+          <div class="name">Christopher <span class="name-accent">Peña</span></div>
+          <div class="headline">Senior QA Engineer &nbsp;|&nbsp; Python · Selenium · Pytest · REST API &amp; SQL Testing · Healthcare IT &amp; Web</div>
+          <div class="subheadline">CompTIA CIOS · CompTIA Network+ (N10-009) · CompTIA A+ Certified &nbsp;|&nbsp; Regulated Medical-Device, Gaming &amp; HIPAA Systems</div>
+        </div>
+        <div class="badge-pill">US Citizen • Las Vegas, NV</div>
+      </div>
+
+      <div class="contact-bar">
+        <span class="contact-item"><span class="contact-dot">●</span> Las Vegas, NV (Remote US / Hybrid / On-Site)</span>
+        <a class="contact-item" href="tel:+16308255043"><span class="contact-dot">●</span> 630-825-5043</a>
+        <a class="contact-item contact-link" href="mailto:pena.christopher@gmail.com"><span class="contact-dot">●</span> pena.christopher@gmail.com</a>
+        <a class="contact-item contact-link" href="https://www.linkedin.com/in/pena-christopher/"><span class="contact-dot">●</span> linkedin.com/in/pena-christopher</a>
+        <a class="contact-item contact-link" href="https://christopherpena.link/"><span class="contact-dot">●</span> ChristopherPena.link</a>
+        <a class="contact-item contact-link" href="https://github.com/chrp101"><span class="contact-dot">●</span> github.com/chrp101</a>
+      </div>
+    </div>
+
+    <!-- Quantified Impact Highlights -->
+    <div class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-val">10+ Years</div>
+        <div class="metric-lbl">Software QA &amp; Engineering</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">70%+ Suites</div>
+        <div class="metric-lbl">Manual Regression Automated</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">50% Faster</div>
+        <div class="metric-lbl">Regression Release Cycles</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">6 Engineers</div>
+        <div class="metric-lbl">QA Team Led &amp; Mentored</div>
+      </div>
+    </div>
+
+    <!-- Professional Summary -->
+    <div class="section">
+      <div class="section-title">
+        <span>Professional Summary</span>
+        <span class="section-tag">SENIOR QA &amp; SYSTEMS ENGINEERING</span>
+      </div>
+      <p class="summary-text">
+        Senior QA Engineer with <strong>10+ years</strong> of software quality assurance experience, including <strong>6+ years</strong> as a Senior Software QA Engineer in a regulated medical hearing-device environment (GN ReSound), <strong>2 years</strong> in regulated casino/gaming technology (Passport Technology), and hands-on HIPAA-regulated healthcare IT consulting and custom web engineering. Builds maintainable automated test suites in <strong>Python, Selenium, and Pytest</strong>, validates REST APIs with <strong>Postman</strong>, verifies backend data integrity with <strong>SQL (Oracle/MySQL)</strong>, and integrates Jira defect lifecycles into Linux, GitHub, and CI/CD pipelines. Holds active <strong>CompTIA CIOS, Network+, and A+</strong> certifications, led and mentored a team of 6 QA engineers, and architected a custom WordPress healthcare platform with comprehensive security and compliance hardening.
+      </p>
+    </div>
+
+    <!-- Core Technical Skills -->
+    <div class="section">
+      <div class="section-title">
+        <span>Core Technical Skills</span>
+        <span class="section-tag">AUTOMATION · API · DATA · INFRASTRUCTURE</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-cat">Test Automation &amp; QA Strategy</div>
+          <div class="skill-list">Python, Selenium, Pytest, Cypress, Playwright; automated regression frameworks, test strategy &amp; plans, cross-browser &amp; mobile QA (iOS, Android)</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">API, Backend &amp; Data Validation</div>
+          <div class="skill-list">Postman, RESTful API testing, JSON payloads, SQL (Oracle, MySQL) backend verification, OAuth / SAML / SSO authentication testing</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Linux, CI/CD &amp; Lab Infrastructure</div>
+          <div class="skill-list">Linux, parallel virtual machine (VM) test labs, GitHub, GitHub Actions, Jenkins, Jira CI workflows, VPN / NMS, Docker / Kubernetes / AWS basics</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Web Engineering &amp; Regulated Compliance</div>
+          <div class="skill-list">Custom WordPress theme engineering, PHP, front-end/server tuning, technical SEO, security &amp; HIPAA audits, FDA medical-device &amp; gaming QA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Experience (Part 1) -->
+    <div class="section" style="margin-bottom: 0;">
+      <div class="section-title">
+        <span>Professional Experience</span>
+        <span class="section-tag">RECENT LEADERSHIP &amp; IMPACT</span>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-role">IT Support &amp; Technology Consultant</span>
+          <span class="job-dates">Nov 2024 – Present</span>
+        </div>
+        <div class="job-org">Quality of Life Hospice — Las Vegas, NV &nbsp;|&nbsp; Featured Platform: <a href="https://qualityoflifehospicenv.com/" style="color:#0284c7;">qualityoflifehospicenv.com</a></div>
+        <ul class="bullets">
+          <li>Deliver end-to-end IT operations and endpoint support for a <strong>HIPAA-regulated healthcare provider</strong>—deploying, configuring, and securing workstations, mobile devices, and network connectivity for clinical and administrative staff.</li>
+          <li>Diagnosed and resolved a critical website infrastructure outage and executed a full technical audit on <strong>qualityoflifehospicenv.com</strong>, restoring search visibility and hardening security and HIPAA compliance posture.</li>
+          <li>Designed and engineered a <strong>custom WordPress theme from scratch</strong>, paired with competitor SEO analysis, a 30-day technical SEO roadmap, and bilingual EN/ES patient referral journeys.</li>
+          <li>Authored repeatable standard operating procedures (SOPs) and internal knowledge-base articles to eliminate recurring support tickets.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-role">Web Developer</span>
+          <span class="job-dates">May 2024 – Oct 2024</span>
+        </div>
+        <div class="job-org">LabExpress Corp. — Las Vegas, NV</div>
+        <ul class="bullets">
+          <li>Architected and managed virtual machine (VM) test environments for parallel execution, <strong>cutting QA cycle time by 45%</strong>.</li>
+          <li>Supported and tuned front-end and server-side web and mobile laboratory platforms, <strong>improving overall site performance by 35%</strong>.</li>
+          <li>Partnered directly with UI/UX designers and clinical/business stakeholders to ship enhancements, translating technical detail into clear, actionable communication.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-role">Software QA Analyst</span>
+          <span class="job-dates">May 2022 – Apr 2024</span>
+        </div>
+        <div class="job-org">Passport Technology — Las Vegas, NV</div>
+        <ul class="bullets">
+          <li>Automated <strong>70%+ of manual regression test suites</strong> using Python and Selenium, <strong>increasing regression efficiency by 50%</strong> across regulated casino/gaming software releases.</li>
+          <li>Owned the full defect lifecycle from root-cause identification through production verification in a global environment, <strong>reducing post-release defects by 40%</strong>.</li>
+          <li>Managed Jira ticket workflows linked directly to CI pipelines, <strong>improving release traceability by 85%</strong> and reducing manual human error.</li>
+          <li>Validated REST APIs with Postman, tested PHP applications in GitHub and Linux environments, and authored comprehensive test plans <strong>expanding test coverage by 30%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>Christopher Peña &bull; Senior QA Engineer &amp; Technology Consultant</span>
+      <span>ChristopherPena.link &bull; Page 1 of 2</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       PAGE 2
+       ====================================================================== -->
+  <div class="page">
+    <div class="top-accent"></div>
+
+    <div class="page2-header">
+      <span class="page2-name">Christopher Peña <span style="color:#0284c7;font-weight:600;">// Senior QA Engineer</span></span>
+      <span>pena.christopher@gmail.com &nbsp;|&nbsp; 630-825-5043 &nbsp;|&nbsp; linkedin.com/in/pena-christopher</span>
+    </div>
+
+    <!-- Professional Experience (Continued) -->
+    <div class="section">
+      <div class="section-title">
+        <span>Professional Experience (Continued)</span>
+        <span class="section-tag">MEDICAL-DEVICE &amp; ENTERPRISE QA</span>
+      </div>
+
+      <div class="career-note">
+        <span><strong>Professional Sabbatical &amp; Technical Upskilling</strong> — Focused advancement in QA automation, cloud architecture &amp; IT systems</span>
+        <span style="font-weight:700;color:#0369a1;white-space:nowrap;">Apr 2021 – Apr 2022</span>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-role">Senior Software QA Engineer</span>
+          <span class="job-dates">Nov 2014 – Mar 2021 (6 Yrs 5 Mos)</span>
+        </div>
+        <div class="job-org">GN ReSound — Chicago, IL</div>
+        <ul class="bullets">
+          <li><strong>Led and mentored a team of 6 QA engineers</strong> in an FDA/regulated medical hearing-device environment requiring rigorous compliance documentation, audit readiness, and escalation leadership.</li>
+          <li>Tested iOS and Android medical hearing-aid companion mobile applications alongside cross-browser web portals; authored master test plans and executed end-to-end regression cycles.</li>
+          <li>Spearheaded creation of a <strong>virtual QA lab (hardware + secure remote access)</strong> for medical hearing-device verification, sustaining full testing continuity during COVID-19 lockdowns and <strong>lifting team productivity by 25%</strong>.</li>
+          <li>Diagnosed complex hardware, firmware, mobile OS, and wireless connectivity defects across engineering teams, <strong>cutting average defect resolution time from 7 days to 2 days</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="job" style="margin-top: 10px;">
+        <div class="job-header">
+          <span class="job-role">Senior QA Automation Engineer &amp; Senior QA Analyst (Enterprise QA Foundation)</span>
+          <span class="job-dates">2004 – 2010</span>
+        </div>
+        <div class="job-org">Headstrong Philippines (Macquarie &amp; Doc1) &bull; Branders.com &bull; Unisys &bull; Citiphil (Citibank) — Philippines</div>
+        <ul class="bullets">
+          <li><strong>Headstrong Philippines (2007 – 2008 | Macquarie &amp; Doc1 Interactive Data Editor)</strong>: Built automated end-to-end regression scripts and reusable test frameworks, prioritized defects, and delivered QA status metrics.</li>
+          <li><strong>Branders.com &amp; Unisys (Bureau of Customs Project)</strong>: Executed web application QA certifications, validated Linux/Oracle ASYCUDA backend systems, and administered Bugzilla defect workflows.</li>
+          <li><strong>Citiphil (Citibank) &amp; Devco</strong>: Conducted functional, integration, and automated regression testing for enterprise banking applications and platform upgrades.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Verified Certifications & Cloud Training -->
+    <div class="section">
+      <div class="section-title">
+        <span>Certifications &amp; Cloud Training</span>
+        <span class="section-tag">CANDIDATE ID: COMP001023023608 &bull; VERIFY.COMPTIA.ORG</span>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-box">
+          <div class="cert-name">CompTIA IT Operations Specialist (CIOS)</div>
+          <div class="cert-meta">Certified Oct 16, 2026 &bull; Stackable (A+ | Network+)</div>
+          <div class="cert-detail">Recognizes dual validated mastery across enterprise IT operations, endpoint infrastructure, and networking.</div>
+        </div>
+        <div class="cert-box">
+          <div class="cert-name">CompTIA Network+ ce Certified (N10-009)</div>
+          <div class="cert-meta">Issued Oct 16, 2026 &bull; Valid through Oct 16, 2029</div>
+          <div class="cert-detail">Enterprise routing, VPNs, NMS, security &amp; troubleshooting. Verification Code: <strong>390cbc9992df4ef2ad5d740381b4e887</strong></div>
+        </div>
+        <div class="cert-box">
+          <div class="cert-name">CompTIA A+ ce Certified (220-1201 / 220-1202)</div>
+          <div class="cert-meta">Issued Jun 26, 2026 &bull; Valid through Oct 16, 2029</div>
+          <div class="cert-detail">Core 1 &amp; Core 2 hardware, Linux/Windows OS, virtualization &amp; security. Verification Code: <strong>d72b63ad53a548fea2017448b5938666</strong></div>
+        </div>
+        <div class="cert-box in-progress">
+          <div class="cert-name">AWS Cloud, Security &amp; Cisco CCNA Track</div>
+          <div class="cert-meta">In Progress &bull; Asher College — Las Vegas, NV</div>
+          <div class="cert-detail">Pursuing AWS Certified Cloud Practitioner, AWS Solutions Architect Associate, Cisco CCNA, CompTIA Security+, Server+ &amp; Linux+.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-title">
+        <span>Education</span>
+        <span class="section-tag">COMPUTER &amp; COMPUTATIONAL SCIENCE</span>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-item">
+          <div class="edu-degree">Bachelor of Science in Computer Science</div>
+          <div class="edu-school">Computer Systems Specialist Inc. — Angeles City, Philippines</div>
+          <div class="edu-year">1998 – 2000 &bull; Computational Science &amp; Software Engineering</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Associate of Science in Computational Science</div>
+          <div class="edu-school">Angeles University Foundation — Angeles City, Philippines</div>
+          <div class="edu-year">1993 – 1995 &bull; Computational &amp; Systems Foundations</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional & Work Authorization -->
+    <div class="section" style="margin-bottom: 0;">
+      <div class="section-title">
+        <span>Work Authorization &amp; Availability</span>
+        <span class="section-tag">DIRECT HIRE · REMOTE · HYBRID · ON-SITE</span>
+      </div>
+      <p class="summary-text">
+        <strong>US Citizen</strong> — no visa sponsorship required. Based in <strong>Las Vegas, NV</strong>; available immediately for <strong>Remote (US)</strong>, <strong>Las Vegas Hybrid</strong>, or <strong>On-Site</strong> engineering roles across Las Vegas and Henderson, NV. Live portfolio &amp; verified credentials available at <a href="https://christopherpena.link/" style="color:#0284c7;font-weight:600;">ChristopherPena.link</a> and <a href="https://www.linkedin.com/in/pena-christopher/" style="color:#0284c7;font-weight:600;">linkedin.com/in/pena-christopher</a>.
+      </p>
+    </div>
+
+    <div class="footer-bar">
+      <span>Christopher Peña &bull; US Citizen &bull; Las Vegas, NV</span>
+      <span>ChristopherPena.link &bull; Page 2 of 2</span>
+    </div>
+  </div>
+
+</body>
+</html>

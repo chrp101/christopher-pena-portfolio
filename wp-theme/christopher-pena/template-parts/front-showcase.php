@@ -22,6 +22,15 @@ $cp_phone_digits  = preg_replace( '/[^0-9+]/', '', $cp_phone );
 $cp_linkedin_url  = get_theme_mod( 'cp_linkedin_url', 'https://www.linkedin.com/in/pena-christopher/' );
 $cp_portfolio_url = get_theme_mod( 'cp_portfolio_url', 'https://qualityoflifehospicenv.com/' );
 $cp_github_url    = get_theme_mod( 'cp_github_url', 'https://github.com/chrp101' );
+$cp_theme_uri     = get_template_directory_uri();
+$cp_resume_file   = 'christopher-pena-resume-v' . CP_THEME_VERSION . '.pdf';
+$cp_resume_mod    = get_theme_mod( 'cp_resume_url', '' );
+$cp_resume_url    = ! empty( $cp_resume_mod )
+	? $cp_resume_mod
+	: $cp_theme_uri . '/assets/docs/' . $cp_resume_file;
+$cp_cios_pdf      = $cp_theme_uri . '/assets/docs/christopher-pena-comptia-cios-v' . CP_THEME_VERSION . '.pdf';
+$cp_net_pdf       = $cp_theme_uri . '/assets/docs/christopher-pena-comptia-network-plus-v' . CP_THEME_VERSION . '.pdf';
+$cp_aplus_pdf     = $cp_theme_uri . '/assets/docs/christopher-pena-comptia-a-plus-v' . CP_THEME_VERSION . '.pdf';
 
 $cp_feat_title    = get_theme_mod( 'cp_featured_title', 'Quality of Life Hospice NV' );
 $cp_feat_desc     = get_theme_mod(
@@ -68,6 +77,7 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 
 					<div class="hero__actions">
 						<a href="#portfolio" class="btn btn--primary">Explore Portfolio &amp; Case Studies ↓</a>
+						<a href="<?php echo esc_url( $cp_resume_url ); ?>" download="<?php echo esc_attr( $cp_resume_file ); ?>" class="btn btn--ghost">Download Resume (PDF) ↓</a>
 						<a href="<?php echo esc_url( $cp_linkedin_url ); ?>" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">LinkedIn Profile ↗</a>
 					</div>
 
@@ -551,46 +561,135 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 		</div>
 	</section>
 
-	<!-- CERTIFICATIONS, CLOUD TRAINING & EDUCATION -->
+	<!-- CERTIFICATIONS, OFFICIAL COMPTIA SHOWCASE, CLOUD TRAINING & EDUCATION -->
 	<section class="section" id="credentials">
 		<div class="container">
 			<div class="section-header" data-reveal>
-				<span class="section-tag">05 // Credentials &amp; Education</span>
-				<h2 class="section-title">Certifications, Cloud Training &amp; Degrees</h2>
+				<span class="section-tag">05 // Verified CompTIA Certificates &amp; Education</span>
+				<h2 class="section-title">Official CompTIA Certificates, Cloud Training &amp; Degrees</h2>
 				<p class="section-subtitle">
-					Verified CompTIA IT Operations, Networking &amp; Hardware credentials backed by a Computer Science degree and active AWS/CCNA training.
+					Official CompTIA IT Operations Specialist (CIOS), Network+, and A+ certificates with verified Candidate ID &amp; verification codes—backed by a Computer Science degree and active AWS/CCNA training.
 				</p>
+			</div>
+
+			<div class="cert-showcase-banner" data-reveal>
+				<div class="cert-showcase-banner__id">
+					<span>●</span>
+					<span>OFFICIAL COMPTIA CERTIFICATES // CANDIDATE ID: COMP001023023608</span>
+				</div>
+				<a href="https://verify.comptia.org" target="_blank" rel="noopener noreferrer" class="cert-showcase-banner__verify">
+					Verify Credentials at verify.CompTIA.org ↗
+				</a>
+			</div>
+
+			<div class="cert-showcase-grid">
+				<!-- 1. CompTIA CIOS -->
+				<article class="spotlight-card cert-frame-card" data-reveal="scale">
+					<div>
+						<div
+							class="cert-frame__preview"
+							role="button"
+							tabindex="0"
+							data-lightbox-src="<?php echo esc_url( $cp_theme_uri . '/assets/images/certs/comptia-cios-certificate.png' ); ?>"
+							data-lightbox-title="CompTIA IT Operations Specialist (CIOS) — Candidate ID: COMP001023023608"
+							data-lightbox-pdf="<?php echo esc_url( $cp_cios_pdf ); ?>"
+							aria-label="Inspect CompTIA CIOS Certificate Fullscreen"
+						>
+							<img src="<?php echo esc_url( $cp_theme_uri . '/assets/images/certs/comptia-cios-certificate.png' ); ?>" alt="Christopher Peña — Official CompTIA IT Operations Specialist (CIOS) Certificate" loading="lazy" />
+							<span class="cert-frame__zoom-pill">Inspect Fullscreen ⤢</span>
+						</div>
+						<span class="cred-card__badge" style="margin-top:0.85rem;">● Official Stackable Designation</span>
+						<h3 class="cred-card__title">CompTIA IT Operations Specialist (CIOS)</h3>
+						<p class="cred-card__desc">Recognizes combined validated mastery across CompTIA A+ and CompTIA Network+ IT operations.</p>
+						<div class="cert-frame__code">Candidate ID: COMP001023023608 &bull; Certified Oct 16, 2026</div>
+					</div>
+					<div class="cert-frame__actions">
+						<button
+							type="button"
+							class="cert-action-link"
+							data-lightbox-src="<?php echo esc_url( $cp_theme_uri . '/assets/images/certs/comptia-cios-certificate.png' ); ?>"
+							data-lightbox-title="CompTIA IT Operations Specialist (CIOS) — Candidate ID: COMP001023023608"
+							data-lightbox-pdf="<?php echo esc_url( $cp_cios_pdf ); ?>"
+						>
+							Inspect ⤢
+						</button>
+						<a href="<?php echo esc_url( $cp_cios_pdf ); ?>" target="_blank" rel="noopener noreferrer" class="cert-action-link">Official PDF ↗</a>
+					</div>
+				</article>
+
+				<!-- 2. CompTIA Network+ -->
+				<article class="spotlight-card cert-frame-card" data-reveal="scale" data-delay="80">
+					<div>
+						<div
+							class="cert-frame__preview"
+							role="button"
+							tabindex="0"
+							data-lightbox-src="<?php echo esc_url( $cp_theme_uri . '/assets/images/certs/comptia-network-plus-certificate.png' ); ?>"
+							data-lightbox-title="CompTIA Network+ ce (N10-009) — Valid through Oct 16, 2029"
+							data-lightbox-pdf="<?php echo esc_url( $cp_net_pdf ); ?>"
+							aria-label="Inspect CompTIA Network+ Certificate Fullscreen"
+						>
+							<img src="<?php echo esc_url( $cp_theme_uri . '/assets/images/certs/comptia-network-plus-certificate.png' ); ?>" alt="Christopher Peña — Official CompTIA Network+ ce (N10-009) Certificate" loading="lazy" />
+							<span class="cert-frame__zoom-pill">Inspect Fullscreen ⤢</span>
+						</div>
+						<span class="cred-card__badge" style="margin-top:0.85rem;">● Issued Oct 16, 2026 • Valid thru Oct 16, 2029</span>
+						<h3 class="cred-card__title">CompTIA Network+ ce Certified (N10-009)</h3>
+						<p class="cred-card__desc">Enterprise network configuration, VPNs, NMS, routing, and network security troubleshooting.</p>
+						<div class="cert-frame__code">Verify Code: 390cbc9992df4ef2ad5d740381b4e887</div>
+					</div>
+					<div class="cert-frame__actions">
+						<button
+							type="button"
+							class="cert-action-link"
+							data-lightbox-src="<?php echo esc_url( $cp_theme_uri . '/assets/images/certs/comptia-network-plus-certificate.png' ); ?>"
+							data-lightbox-title="CompTIA Network+ ce (N10-009) — Verify Code: 390cbc9992df4ef2ad5d740381b4e887"
+							data-lightbox-pdf="<?php echo esc_url( $cp_net_pdf ); ?>"
+						>
+							Inspect ⤢
+						</button>
+						<a href="<?php echo esc_url( $cp_net_pdf ); ?>" target="_blank" rel="noopener noreferrer" class="cert-action-link">Official PDF ↗</a>
+						<a href="https://verify.comptia.org" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify ↗</a>
+					</div>
+				</article>
+
+				<!-- 3. CompTIA A+ -->
+				<article class="spotlight-card cert-frame-card" data-reveal="scale" data-delay="140">
+					<div>
+						<div
+							class="cert-frame__preview"
+							role="button"
+							tabindex="0"
+							data-lightbox-src="<?php echo esc_url( $cp_theme_uri . '/assets/images/certs/comptia-a-plus-certificate.png' ); ?>"
+							data-lightbox-title="CompTIA A+ ce (220-1201 / 220-1202) — Valid through Oct 16, 2029"
+							data-lightbox-pdf="<?php echo esc_url( $cp_aplus_pdf ); ?>"
+							aria-label="Inspect CompTIA A+ Certificate Fullscreen"
+						>
+							<img src="<?php echo esc_url( $cp_theme_uri . '/assets/images/certs/comptia-a-plus-certificate.png' ); ?>" alt="Christopher Peña — Official CompTIA A+ ce Certificate" loading="lazy" />
+							<span class="cert-frame__zoom-pill">Inspect Fullscreen ⤢</span>
+						</div>
+						<span class="cred-card__badge" style="margin-top:0.85rem;">● Issued Jun 26, 2026 • Valid thru Oct 16, 2029</span>
+						<h3 class="cred-card__title">CompTIA A+ ce Certified (220-1201 / 220-1202)</h3>
+						<p class="cred-card__desc">Core 1 &amp; Core 2 certification across hardware, Linux/Windows OS, virtualization, mobile endpoints, and security.</p>
+						<div class="cert-frame__code">Verify Code: d72b63ad53a548fea2017448b5938666</div>
+					</div>
+					<div class="cert-frame__actions">
+						<button
+							type="button"
+							class="cert-action-link"
+							data-lightbox-src="<?php echo esc_url( $cp_theme_uri . '/assets/images/certs/comptia-a-plus-certificate.png' ); ?>"
+							data-lightbox-title="CompTIA A+ ce — Verify Code: d72b63ad53a548fea2017448b5938666"
+							data-lightbox-pdf="<?php echo esc_url( $cp_aplus_pdf ); ?>"
+						>
+							Inspect ⤢
+						</button>
+						<a href="<?php echo esc_url( $cp_aplus_pdf ); ?>" target="_blank" rel="noopener noreferrer" class="cert-action-link">Official PDF ↗</a>
+						<a href="https://verify.comptia.org" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify ↗</a>
+					</div>
+				</article>
 			</div>
 
 			<div class="creds-grid">
 				<article class="spotlight-card cred-card" data-reveal="scale">
-					<div>
-						<span class="cred-card__badge">● Active Certification</span>
-						<h3 class="cred-card__title">CompTIA IT Operations Specialist (CIOS)</h3>
-						<p class="cred-card__desc">Stackable certification combining validated CompTIA A+ and Network+ operational mastery.</p>
-					</div>
-					<div class="cred-card__meta">Issued Oct 2026 • Verify at verify.CompTIA.org</div>
-				</article>
-
-				<article class="spotlight-card cred-card" data-reveal="scale" data-delay="60">
-					<div>
-						<span class="cred-card__badge">● Active Certification</span>
-						<h3 class="cred-card__title">CompTIA Network+ Certified (N10-009)</h3>
-						<p class="cred-card__desc">Enterprise network configuration, VPNs, Network Management Systems (NMS), routing, and network security troubleshooting.</p>
-					</div>
-					<div class="cred-card__meta">Oct 2026 – Valid through Oct 2029</div>
-				</article>
-
-				<article class="spotlight-card cred-card" data-reveal="scale" data-delay="120">
-					<div>
-						<span class="cred-card__badge">● Active Certification</span>
-						<h3 class="cred-card__title">CompTIA A+ Certified (220-1201 / 220-1202)</h3>
-						<p class="cred-card__desc">Core 1 &amp; Core 2 certification across hardware, operating systems, virtualization, mobile endpoints, and operational security.</p>
-					</div>
-					<div class="cred-card__meta">June 2026 – Valid through June 2029</div>
-				</article>
-
-				<article class="spotlight-card cred-card" data-reveal="scale" data-delay="160">
 					<div>
 						<span class="cred-card__badge cred-card__badge--progress">⟳ In Progress • Asher College (Las Vegas)</span>
 						<h3 class="cred-card__title">AWS Cloud &amp; Cisco CCNA Track</h3>
@@ -599,7 +698,7 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 					<div class="cred-card__meta">Asher College • Las Vegas, NV</div>
 				</article>
 
-				<article class="spotlight-card cred-card" data-reveal="scale" data-delay="200">
+				<article class="spotlight-card cred-card" data-reveal="scale" data-delay="80">
 					<div>
 						<span class="cred-card__badge cred-card__badge--edu">🎓 Bachelor's Degree</span>
 						<h3 class="cred-card__title">B.S. in Computer Science / Computational Science</h3>
@@ -608,7 +707,7 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 					<div class="cred-card__meta">Computer Systems Specialist Inc. (1998 – 2000)</div>
 				</article>
 
-				<article class="spotlight-card cred-card" data-reveal="scale" data-delay="240">
+				<article class="spotlight-card cred-card" data-reveal="scale" data-delay="140">
 					<div>
 						<span class="cred-card__badge cred-card__badge--edu">🎓 Associate's Degree</span>
 						<h3 class="cred-card__title">A.S. in Computational Science</h3>
@@ -685,11 +784,75 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 		</div>
 	</section>
 
+	<!-- EXECUTIVE RESUME DOWNLOAD SECTION -->
+	<section class="section" id="resume">
+		<div class="container">
+			<div class="section-header" data-reveal>
+				<span class="section-tag">07 // Executive Resume &amp; CV</span>
+				<h2 class="section-title">Download My Professional Resume</h2>
+				<p class="section-subtitle">
+					ATS-optimized 2-page executive PDF—aligned across LinkedIn and this portfolio with verified metrics, full career history, and CompTIA verification codes.
+				</p>
+			</div>
+
+			<div class="resume-showcase-grid">
+				<div class="spotlight-card resume-cta-card" data-reveal="left">
+					<div class="resume-cta__eyebrow">
+						<span>●</span>
+						<span>ATS-Ready PDF • LinkedIn &amp; Website Synced</span>
+					</div>
+					<h3 class="resume-cta__title"><?php echo esc_html( $cp_name ); ?> — Senior QA Engineer &amp; Technology Consultant</h3>
+					<p class="resume-cta__desc">
+						Ready for hiring managers, engineering leads, and recruiters. Includes quantified Python &amp; Selenium automation results, REST API &amp; SQL validation experience, medical-device and casino/gaming QA leadership, HIPAA healthcare IT &amp; custom WordPress architecture, and verified CompTIA CIOS, Network+, and A+ credentials.
+					</p>
+
+					<ul class="resume-highlights">
+						<li><span>✓</span> 10+ Yrs QA &amp; 6-Engineer Leadership</li>
+						<li><span>✓</span> Python · Selenium · Pytest · Postman · SQL</li>
+						<li><span>✓</span> CompTIA CIOS, Network+ &amp; A+ Verified</li>
+						<li><span>✓</span> US Citizen • Las Vegas, NV (Remote / Hybrid / On-Site)</li>
+					</ul>
+
+					<div class="resume-cta__actions">
+						<a href="<?php echo esc_url( $cp_resume_url ); ?>" download="<?php echo esc_attr( $cp_resume_file ); ?>" class="btn btn--primary">
+							Download Resume (PDF) ↓
+						</a>
+						<a href="<?php echo esc_url( $cp_resume_url ); ?>" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+							View Full PDF ↗
+						</a>
+						<a href="<?php echo esc_url( $cp_linkedin_url ); ?>" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+							LinkedIn ↗
+						</a>
+					</div>
+				</div>
+
+				<div class="spotlight-card resume-preview-card" data-reveal="right" data-delay="120">
+					<div class="resume-preview__bar">
+						<span>RESUME.PDF // 2 PAGES • EXECUTIVE EDITION</span>
+						<a href="<?php echo esc_url( $cp_resume_url ); ?>" download="<?php echo esc_attr( $cp_resume_file ); ?>" class="tech-chip">PDF ↓</a>
+					</div>
+					<div
+						class="resume-preview__sheet"
+						role="button"
+						tabindex="0"
+						data-lightbox-src="<?php echo esc_url( $cp_theme_uri . '/assets/images/christopher-pena-resume-preview.png' ); ?>"
+						data-lightbox-title="<?php echo esc_attr( $cp_name ); ?> — Executive Resume (Page 1 Preview)"
+						data-lightbox-pdf="<?php echo esc_url( $cp_resume_url ); ?>"
+						aria-label="Preview <?php echo esc_attr( $cp_name ); ?> Resume Fullscreen"
+					>
+						<img src="<?php echo esc_url( $cp_theme_uri . '/assets/images/christopher-pena-resume-preview.png' ); ?>" alt="<?php echo esc_attr( $cp_name ); ?> — Redesigned Professional Resume Preview" loading="lazy" />
+						<span class="cert-frame__zoom-pill">Click to Zoom / Download PDF ⤢</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<!-- CONTACT -->
 	<section class="section" id="contact">
 		<div class="container">
 			<div class="section-header" data-reveal>
-				<span class="section-tag">07 // Direct Contact</span>
+				<span class="section-tag">08 // Direct Contact</span>
 				<h2 class="section-title">Let's Connect</h2>
 				<p class="section-subtitle">
 					Based in Las Vegas, NV (US Citizen, no sponsorship required). Open to Remote (US), Las Vegas Hybrid, or On-Site opportunities in Las Vegas &amp; Henderson.

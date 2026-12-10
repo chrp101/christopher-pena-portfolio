@@ -72,6 +72,7 @@ $cp_linkedin_url = get_theme_mod( 'cp_linkedin_url', 'https://www.linkedin.com/i
 					<li><a href="<?php echo esc_url( cp_section_url( 'journey' ) ); ?>">Experience</a></li>
 					<li><a href="<?php echo esc_url( cp_section_url( 'credentials' ) ); ?>">Certifications</a></li>
 					<li><a href="<?php echo esc_url( cp_section_url( 'stack' ) ); ?>">Skills</a></li>
+					<li><a href="<?php echo esc_url( cp_section_url( 'resume' ) ); ?>">Resume</a></li>
 					<li><a href="<?php echo esc_url( cp_section_url( 'contact' ) ); ?>">Contact</a></li>
 				</ul>
 				<?php
