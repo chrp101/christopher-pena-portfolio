@@ -7,7 +7,18 @@ $repoRoot  = Split-Path -Parent $PSScriptRoot
 $themeSlug = "christopher-pena"
 $themeDir  = Join-Path $repoRoot "wp-theme\$themeSlug"
 $distDir   = Join-Path $repoRoot "dist"
-$zipPath   = Join-Path $distDir "christopher-pena-wp-theme.zip"
+
+# Parse canonical theme version directly from style.css
+$styleCssContent = Get-Content (Join-Path $themeDir "style.css") -Raw
+if ($styleCssContent -match '(?m)^Version:\s*([0-9]+\.[0-9]+\.[0-9]+)') {
+    $themeVersion = $Matches[1]
+} else {
+    throw "Could not parse Version header from wp-theme/$themeSlug/style.css"
+}
+
+$zipPath       = Join-Path $distDir "christopher-pena-wp-theme-v$themeVersion.zip"
+$legacyZipPath = Join-Path $distDir "christopher-pena-wp-theme.zip"
+if (Test-Path $legacyZipPath) { Remove-Item $legacyZipPath -Force }
 
 # 1. Sync shared assets from root /assets into wp-theme/christopher-pena/assets
 Write-Host "[1/3] Syncing shared assets into WordPress theme..."
