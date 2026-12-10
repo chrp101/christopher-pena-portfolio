@@ -18,7 +18,10 @@ $cp_linkedin_url = get_theme_mod( 'cp_linkedin_url', 'https://www.linkedin.com/i
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<link rel="icon" type="image/svg+xml" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/favicon.svg' ); ?>" />
+	<?php if ( ! function_exists( 'has_site_icon' ) || ! has_site_icon() ) : ?>
+		<link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/site-icon-512.png' ); ?>" />
+		<link rel="apple-touch-icon" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/site-icon-512.png' ); ?>" />
+	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

@@ -19,6 +19,7 @@ if ($styleCssContent -match '(?m)^Version:\s*([0-9]+\.[0-9]+\.[0-9]+)') {
 New-Item -ItemType Directory -Force -Path $distDir | Out-Null
 Get-ChildItem -Path $distDir -Filter "christopher-pena-wp-theme*.zip" -ErrorAction SilentlyContinue | Remove-Item -Force
 Get-ChildItem -Path $distDir -Filter "christopher-pena-resume-v*.pdf" -ErrorAction SilentlyContinue | Remove-Item -Force
+Get-ChildItem -Path $distDir -Filter "christopher-pena-site-icon*.png" -ErrorAction SilentlyContinue | Remove-Item -Force
 
 $zipPath = Join-Path $distDir "christopher-pena-wp-theme-v$themeVersion.zip"
 
@@ -39,6 +40,16 @@ Copy-Item (Join-Path $repoRoot "assets\docs\*-v$themeVersion.pdf") (Join-Path $t
 $resumeSrc = Join-Path $repoRoot "assets\docs\christopher-pena-resume-v$themeVersion.pdf"
 if (Test-Path $resumeSrc) {
     Copy-Item $resumeSrc (Join-Path $distDir "christopher-pena-resume-v$themeVersion.pdf") -Force
+}
+
+$iconMonoSrc = Join-Path $repoRoot "assets\images\site-icon-512.png"
+if (Test-Path $iconMonoSrc) {
+    Copy-Item $iconMonoSrc (Join-Path $distDir "christopher-pena-site-icon-v$themeVersion.png") -Force
+}
+
+$iconHoloSrc = Join-Path $repoRoot "assets\images\site-icon-hologram-512.png"
+if (Test-Path $iconHoloSrc) {
+    Copy-Item $iconHoloSrc (Join-Path $distDir "christopher-pena-site-icon-hologram-v$themeVersion.png") -Force
 }
 
 # 2. Generate 1200x900 WordPress Theme Screenshot (screenshot.png)

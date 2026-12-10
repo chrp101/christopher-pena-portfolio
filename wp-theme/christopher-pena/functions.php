@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CP_THEME_VERSION', '1.4.0' );
+define( 'CP_THEME_VERSION', '1.4.1' );
 
 /**
  * Theme Setup
