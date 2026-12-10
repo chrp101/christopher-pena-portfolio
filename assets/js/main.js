@@ -10,30 +10,51 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------------
-     1. Theme Mode Switcher (Dark Cyber Default / Light Glass Toggle)
+     1. Theme Mode Switcher (Explicit Dark / Light Menu Switch)
      ------------------------------------------------------------------------ */
   const themeBtn = document.getElementById('theme-toggle');
+  const themeSwitchBtns = Array.from(document.querySelectorAll('[data-set-theme]'));
+
+  function applyThemeMode(mode, persist) {
+    const cleanMode = mode === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-theme', cleanMode);
+    themeSwitchBtns.forEach(function (btn) {
+      const active = btn.getAttribute('data-set-theme') === cleanMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    if (themeBtn) {
+      const other = cleanMode === 'light' ? 'dark' : 'light';
+      themeBtn.setAttribute('aria-label', 'Switch to ' + other + ' theme');
+    }
+    if (persist) {
+      try {
+        localStorage.setItem('cp_theme', cleanMode);
+      } catch (e) {
+        // Ignore storage restrictions in private/file contexts
+      }
+    }
+  }
+
   let savedTheme = null;
   try {
     savedTheme = localStorage.getItem('cp_theme');
   } catch (e) {
     savedTheme = null;
   }
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    root.setAttribute('data-theme', savedTheme);
-  }
+  applyThemeMode(savedTheme === 'light' ? 'light' : 'dark', false);
+
+  themeSwitchBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const targetMode = btn.getAttribute('data-set-theme');
+      applyThemeMode(targetMode, true);
+    });
+  });
 
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
       const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      const next = current === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('cp_theme', next);
-      } catch (e) {
-        // Ignore storage restrictions in private/file contexts
-      }
-      themeBtn.setAttribute('aria-label', 'Switch to ' + current + ' theme');
+      applyThemeMode(current === 'light' ? 'dark' : 'light', true);
     });
   }
 

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/main.css" />
 </head>
 <body>
@@ -23,6 +23,15 @@
     <div class="ambient-orb ambient-orb--cyan"></div>
     <div class="ambient-orb ambient-orb--indigo"></div>
     <div class="ambient-orb ambient-orb--emerald"></div>
+  </div>
+
+  <!-- Staged Original-Face <-> 3D Mouse-Tracking Hologram Wireframe Face (Fixed Viewport Position on Scroll) -->
+  <div class="hero-hologram-stage" id="hero-hologram-stage" aria-hidden="true">
+    <canvas
+      id="face-hologram-canvas"
+      data-color-src="assets/images/christopher-face-color.png"
+      data-holo-src="assets/images/christopher-face-holo.png"
+    ></canvas>
   </div>
 
   <!-- Floating Glassmorphic Command Header -->
@@ -46,12 +55,21 @@
 
       <div class="nav-actions">
         <span class="telemetry-readout" id="scroll-depth-readout">DEPTH // 00%</span>
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Dark/Light HUD Mode">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-        </button>
+        <div class="theme-switch" role="group" aria-label="Theme mode switch">
+          <button type="button" class="theme-switch__btn is-active" data-set-theme="dark" aria-pressed="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-switch__btn" data-set-theme="light" aria-pressed="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span>Light</span>
+          </button>
+        </div>
         <a href="https://www.linkedin.com/in/pena-christopher/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
           LinkedIn ↗
         </a>
@@ -70,11 +88,6 @@
          ==================================================================== -->
     <section class="hero" id="hero">
       <canvas id="neural-canvas" aria-hidden="true"></canvas>
-
-      <!-- 3D Mouse-Tracking Hologram Wireframe Face (Anchored in Left Hero Zone) -->
-      <div class="hero-hologram-stage" id="hero-hologram-stage" aria-hidden="true">
-        <canvas id="face-hologram-canvas" data-holo-src="assets/images/christopher-face-holo.png"></canvas>
-      </div>
 
       <div class="container">
         <div class="hero__grid">
@@ -128,7 +141,7 @@
                 <div class="hud-dots" aria-hidden="true">
                   <span></span><span></span><span></span>
                 </div>
-                <span>ENGINEER.TELEMETRY // v1.2</span>
+                <span>ENGINEER.TELEMETRY // v1.3</span>
               </div>
 
               <div class="hud-profile">

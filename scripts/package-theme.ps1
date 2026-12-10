@@ -16,9 +16,10 @@ if ($styleCssContent -match '(?m)^Version:\s*([0-9]+\.[0-9]+\.[0-9]+)') {
     throw "Could not parse Version header from wp-theme/$themeSlug/style.css"
 }
 
-$zipPath       = Join-Path $distDir "christopher-pena-wp-theme-v$themeVersion.zip"
-$legacyZipPath = Join-Path $distDir "christopher-pena-wp-theme.zip"
-if (Test-Path $legacyZipPath) { Remove-Item $legacyZipPath -Force }
+New-Item -ItemType Directory -Force -Path $distDir | Out-Null
+Get-ChildItem -Path $distDir -Filter "christopher-pena-wp-theme*.zip" -ErrorAction SilentlyContinue | Remove-Item -Force
+
+$zipPath = Join-Path $distDir "christopher-pena-wp-theme-v$themeVersion.zip"
 
 # 1. Sync shared assets from root /assets into wp-theme/christopher-pena/assets
 Write-Host "[1/3] Syncing shared assets into WordPress theme..."
@@ -71,7 +72,7 @@ $fontTitle = New-Object System.Drawing.Font("Segoe UI", 44, [System.Drawing.Font
 $fontSub   = New-Object System.Drawing.Font("Segoe UI", 20, [System.Drawing.FontStyle]::Regular)
 $fontSmall = New-Object System.Drawing.Font("Consolas", 13, [System.Drawing.FontStyle]::Regular)
 
-$g.DrawString("● WP THEME v1.2 // 3D HOLOGRAM & QA PORTFOLIO", $fontMono, $greenBrush, 64, 150)
+$g.DrawString("● WP THEME v$themeVersion // 3D HOLOGRAM & QA PORTFOLIO", $fontMono, $greenBrush, 64, 150)
 $g.DrawString("Christopher", $fontTitle, $whiteBrush, 58, 210)
 $g.DrawString("Peña", $fontTitle, $cyanBrush, 58, 278)
 $g.DrawString("Senior QA Engineer • Automation", $fontSub, $mutedBrush, 64, 375)

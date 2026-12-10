@@ -37,6 +37,15 @@ $cp_linkedin_url = get_theme_mod( 'cp_linkedin_url', 'https://www.linkedin.com/i
 	<div class="ambient-orb ambient-orb--emerald"></div>
 </div>
 
+<!-- Staged Original-Face <-> 3D Mouse-Tracking Hologram Wireframe Face (Fixed Viewport Position on Scroll) -->
+<div class="hero-hologram-stage" id="hero-hologram-stage" aria-hidden="true">
+	<canvas
+		id="face-hologram-canvas"
+		data-color-src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/christopher-face-color.png' ); ?>"
+		data-holo-src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/christopher-face-holo.png' ); ?>"
+	></canvas>
+</div>
+
 <!-- Floating Glassmorphic Command Header -->
 <header class="site-header" id="top">
 	<div class="nav-shell">
@@ -72,12 +81,21 @@ $cp_linkedin_url = get_theme_mod( 'cp_linkedin_url', 'https://www.linkedin.com/i
 
 		<div class="nav-actions">
 			<span class="telemetry-readout" id="scroll-depth-readout">DEPTH // 00%</span>
-			<button type="button" class="icon-btn" id="theme-toggle" aria-label="<?php esc_attr_e( 'Toggle color theme', 'christopher-pena' ); ?>" title="Toggle Dark/Light HUD Mode">
-				<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-					<circle cx="12" cy="12" r="4"></circle>
-					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-				</svg>
-			</button>
+			<div class="theme-switch" role="group" aria-label="<?php esc_attr_e( 'Theme mode switch', 'christopher-pena' ); ?>">
+				<button type="button" class="theme-switch__btn is-active" data-set-theme="dark" aria-pressed="true">
+					<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+						<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+					</svg>
+					<span>Dark</span>
+				</button>
+				<button type="button" class="theme-switch__btn" data-set-theme="light" aria-pressed="false">
+					<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+						<circle cx="12" cy="12" r="4"></circle>
+						<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+					</svg>
+					<span>Light</span>
+				</button>
+			</div>
 			<a href="<?php echo esc_url( $cp_linkedin_url ); ?>" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
 				LinkedIn ↗
 			</a>

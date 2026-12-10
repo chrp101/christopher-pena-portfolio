@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CP_THEME_VERSION', '1.2.0' );
+define( 'CP_THEME_VERSION', '1.3.0' );
 
 /**
  * Theme Setup
@@ -48,7 +48,7 @@ add_action( 'after_setup_theme', 'cp_portfolio_setup' );
 function cp_portfolio_enqueue_assets() {
 	wp_enqueue_style(
 		'cp-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap',
 		array(),
 		null
 	);
