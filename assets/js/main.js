@@ -59,10 +59,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Mobile Navigation Drawer
+     2. Mobile & Tablet Navigation Drawer (<= 1140px)
      ------------------------------------------------------------------------ */
   const mobileToggle = document.getElementById('mobile-nav-toggle');
   const navMenu = document.getElementById('primary-nav');
+
+  function closeMobileMenu() {
+    if (!navMenu || !mobileToggle) return;
+    navMenu.classList.remove('is-open');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+  }
 
   if (mobileToggle && navMenu) {
     mobileToggle.addEventListener('click', function () {
@@ -71,11 +77,27 @@
     });
 
     navMenu.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navMenu.classList.remove('is-open');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMobileMenu);
     });
+
+    document.addEventListener('click', function (e) {
+      if (!navMenu.classList.contains('is-open')) return;
+      if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navMenu.classList.contains('is-open')) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1140 && navMenu.classList.contains('is-open')) {
+        closeMobileMenu();
+      }
+    }, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
@@ -83,7 +105,7 @@
      ------------------------------------------------------------------------ */
   const header = document.querySelector('.site-header');
   const depthReadout = document.getElementById('scroll-depth-readout');
-  const portfolioStage = document.querySelector('.portfolio-stage');
+  const portfolioStages = Array.from(document.querySelectorAll('.portfolio-stage'));
   const timelineEl = document.querySelector('.timeline');
   const sections = Array.from(document.querySelectorAll('section[id]'));
   const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href*="#"]'));
@@ -106,17 +128,19 @@
       header.classList.toggle('is-scrolled', scrollY > 36);
     }
 
-    // 3D Scroll-linked Portfolio Stage perspective leveling
-    if (portfolioStage && !prefersReducedMotion && window.innerWidth > 768) {
-      const rect = portfolioStage.getBoundingClientRect();
+    // 3D Scroll-linked Portfolio Stage perspective leveling (independent per flagship stage)
+    if (portfolioStages.length && !prefersReducedMotion && window.innerWidth > 768) {
       const viewportH = window.innerHeight;
-      // Progress reaches 1 when top of portfolioStage reaches ~30% from top of viewport
-      const raw = (viewportH - rect.top) / (viewportH * 0.72);
-      const clamped = Math.min(1, Math.max(0, raw));
-      const tilt = ((1 - clamped) * 14).toFixed(2) + 'deg';
-      const scale = (0.93 + clamped * 0.07).toFixed(3);
-      root.style.setProperty('--portfolio-tilt', tilt);
-      root.style.setProperty('--portfolio-scale', scale);
+      portfolioStages.forEach(function (stage) {
+        const rect = stage.getBoundingClientRect();
+        // Progress reaches 1 when top of stage reaches ~28% from top of viewport
+        const raw = (viewportH - rect.top) / (viewportH * 0.72);
+        const clamped = Math.min(1, Math.max(0, raw));
+        const tilt = ((1 - clamped) * 14).toFixed(2) + 'deg';
+        const scale = (0.93 + clamped * 0.07).toFixed(3);
+        stage.style.setProperty('--portfolio-tilt', tilt);
+        stage.style.setProperty('--portfolio-scale', scale);
+      });
     }
 
     // Scroll-linked Fiber-Optic Timeline Beam
@@ -342,9 +366,10 @@
       cmd: 'network --verify-endpoints',
       out:
         '[EMAIL]   pena.christopher@gmail.com | [TEL] 630-825-5043\n' +
-        '[200 OK]  Portfolio → https://qualityoflifehospicenv.com/\n' +
-        '[PROFILE] LinkedIn  → https://www.linkedin.com/in/pena-christopher/\n' +
-        '[CODE]    GitHub    → https://github.com/chrp101'
+        '[200 OK]  Portfolio 1 → https://qualityoflifehospicenv.com/\n' +
+        '[200 OK]  Portfolio 2 → https://neptunesdomain.com/ (Client: Afhor Blake)\n' +
+        '[PROFILE] LinkedIn    → https://www.linkedin.com/in/pena-christopher/\n' +
+        '[CODE]    GitHub      → https://github.com/chrp101'
     }
   };
 
@@ -365,13 +390,15 @@
      8. Portfolio Case Study Tabs & Category Filter
      ------------------------------------------------------------------------ */
   const caseTabs = document.querySelectorAll('.case-tab');
-  const casePanels = document.querySelectorAll('.case-panel');
 
   caseTabs.forEach(function (btn) {
     btn.addEventListener('click', function () {
       const targetId = btn.getAttribute('data-case-target');
-      caseTabs.forEach(function (b) { b.classList.remove('is-active'); });
-      casePanels.forEach(function (p) {
+      const scope = btn.closest('.showcase-info') || document;
+      scope.querySelectorAll('.case-tab').forEach(function (b) {
+        b.classList.remove('is-active');
+      });
+      scope.querySelectorAll('.case-panel').forEach(function (p) {
         p.classList.toggle('is-active', p.id === targetId);
       });
       btn.classList.add('is-active');

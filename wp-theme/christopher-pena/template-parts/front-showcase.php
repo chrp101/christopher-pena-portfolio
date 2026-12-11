@@ -42,6 +42,18 @@ $cp_feat_img      = ! empty( $cp_feat_img_mod )
 	? $cp_feat_img_mod
 	: get_template_directory_uri() . '/assets/images/qol-hospice-preview.png';
 
+$cp_nd_url        = get_theme_mod( 'cp_nd_url', 'https://neptunesdomain.com/' );
+$cp_nd_title      = get_theme_mod( 'cp_nd_title', "Neptune's Domain — Las Vegas" );
+$cp_nd_client     = get_theme_mod( 'cp_nd_client', 'Afhor Blake' );
+$cp_nd_desc       = get_theme_mod(
+	'cp_nd_desc',
+	"Served as the major website developer for client and founder Afhor Blake, architecting and building a custom WordPress theme (neptunes-domain-under-dev) from scratch for Las Vegas's planned year-round indoor aquatic and entertainment destination."
+);
+$cp_nd_img_mod    = get_theme_mod( 'cp_nd_image', '' );
+$cp_nd_img        = ! empty( $cp_nd_img_mod )
+	? $cp_nd_img_mod
+	: get_template_directory_uri() . '/assets/images/neptunes-domain-preview.png';
+
 $roles_raw        = get_theme_mod(
 	'cp_hero_roles',
 	'Senior Software QA & Automation Engineer, Python · Selenium · Pytest · API Testing · SQL, Regulated Healthcare & Gaming Software QA, IT Operations & Custom WordPress Developer'
@@ -90,6 +102,9 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 						</a>
 						<a href="<?php echo esc_url( $cp_portfolio_url ); ?>" target="_blank" rel="noopener noreferrer">
 							<span>●</span> Portfolio: <?php echo esc_html( wp_parse_url( $cp_portfolio_url, PHP_URL_HOST ) ?: 'qualityoflifehospicenv.com' ); ?>
+						</a>
+						<a href="<?php echo esc_url( $cp_nd_url ); ?>" target="_blank" rel="noopener noreferrer">
+							<span>●</span> Portfolio: <?php echo esc_html( wp_parse_url( $cp_nd_url, PHP_URL_HOST ) ?: 'neptunesdomain.com' ); ?>
 						</a>
 					</div>
 				</div>
@@ -322,6 +337,80 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 				</article>
 			</div>
 
+			<div class="portfolio-stage">
+				<article class="showcase-shell">
+					<div class="showcase-grid">
+						<div class="browser-mockup">
+							<div class="browser-mockup__chrome">
+								<div class="hud-dots" aria-hidden="true">
+									<span></span><span></span><span></span>
+								</div>
+								<div class="browser-mockup__url">
+									<span>🔒</span>
+									<span><?php echo esc_html( $cp_nd_url ); ?></span>
+								</div>
+								<a href="<?php echo esc_url( $cp_nd_url ); ?>" target="_blank" rel="noopener noreferrer" class="tech-chip">Open ↗</a>
+							</div>
+							<a href="<?php echo esc_url( $cp_nd_url ); ?>" target="_blank" rel="noopener noreferrer" class="browser-mockup__viewport" aria-label="Visit <?php echo esc_attr( $cp_nd_title ); ?> live website">
+								<img src="<?php echo esc_url( $cp_nd_img ); ?>" alt="<?php echo esc_attr( $cp_nd_title ); ?> Live Preview" loading="lazy" />
+								<span class="browser-mockup__badge">LEAD WEB DEVELOPER // CLIENT: <?php echo esc_html( strtoupper( $cp_nd_client ) ); ?></span>
+							</a>
+						</div>
+
+						<div class="showcase-info">
+							<div class="showcase-info__eyebrow">● Flagship Live Portfolio • Aquatic Resort &amp; Strategic Showcase</div>
+							<h3 class="showcase-info__title"><?php echo esc_html( $cp_nd_title ); ?></h3>
+
+							<div class="case-tabs" role="tablist" aria-label="<?php echo esc_attr( $cp_nd_title ); ?> Case Study Details">
+								<button type="button" class="case-tab is-active" data-case-target="nd-case-overview">01 // Lead Web Dev</button>
+								<button type="button" class="case-tab" data-case-target="nd-case-ux">02 // Interactive UX</button>
+								<button type="button" class="case-tab" data-case-target="nd-case-partners">03 // Partner Intake</button>
+							</div>
+
+							<div class="case-panel is-active" id="nd-case-overview">
+								<p><?php echo esc_html( $cp_nd_desc ); ?></p>
+								<ul class="case-highlights">
+									<li>Custom WordPress 7.x theme engineered from scratch</li>
+									<li>Interactive 6-scene Ken Burns hero stage &amp; animated crest video halo</li>
+									<li>Embedded 60-second architectural vision film modal</li>
+								</ul>
+							</div>
+
+							<div class="case-panel" id="nd-case-ux">
+								<p>Engineered a luxury desert-meets-oceanic visual system featuring dual <strong>Dark Onyx &amp; Warm Travertine Light Modes</strong>, Google Sans Flex typography, and high-performance media delivery.</p>
+								<ul class="case-highlights">
+									<li>Infinite 29-card auto-scrolling concept marquee across Phases 1–4</li>
+									<li>Hover-to-pause, fullscreen lightbox inspection &amp; reduced-motion accessibility</li>
+									<li>Optimized .webp concept visuals &amp; 720p video pipeline</li>
+								</ul>
+							</div>
+
+							<div class="case-panel" id="nd-case-partners">
+								<p>Structured pre-development diligence roadmap and role-segmented stakeholder capture for institutional partners and operators.</p>
+								<ul class="case-highlights">
+									<li>4-card pre-development &amp; South Strip corridor diligence roadmap</li>
+									<li>Segmented partner/operator/investor launch notification workflow</li>
+									<li>Institutional non-offering &amp; pre-development compliance disclosures</li>
+								</ul>
+							</div>
+
+							<div class="tag-cloud">
+								<span class="tech-chip">Custom WordPress Theme</span>
+								<span class="tech-chip">Lead Web Developer</span>
+								<span class="tech-chip">Client: <?php echo esc_html( $cp_nd_client ); ?></span>
+								<span class="tech-chip">Dark / Light Design System</span>
+								<span class="tech-chip">Interactive Media &amp; Lightbox</span>
+							</div>
+
+							<div class="hero__actions" style="margin-bottom:0;">
+								<a href="<?php echo esc_url( $cp_nd_url ); ?>" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Visit Live Website ↗</a>
+								<a href="#contact" class="btn btn--ghost btn--sm">Connect With Christopher</a>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+
 			<div class="filter-bar" data-reveal>
 				<div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted);">
 					DELIVERABLES.INDEX // FILTER BY DOMAIN
@@ -353,6 +442,29 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 						</div>
 						<a href="<?php echo esc_url( $cp_portfolio_url ); ?>" target="_blank" rel="noopener noreferrer" class="project-card__link">
 							Launch Live Site ↗
+						</a>
+					</div>
+				</article>
+
+				<article class="spotlight-card project-card" data-category="web" data-reveal="scale" data-delay="60">
+					<div>
+						<div class="project-card__top">
+							<span class="project-card__cat">Aquatic Resort &amp; Partner Showcase • Client: <?php echo esc_html( $cp_nd_client ); ?></span>
+							<span class="tech-chip">Live Site</span>
+						</div>
+						<h3 class="project-card__title">Neptune's Domain — Strategic Showcase</h3>
+						<p class="project-card__desc">
+							Major website developer for founder <?php echo esc_html( $cp_nd_client ); ?>—custom WordPress 7.x theme built from scratch featuring a 6-scene Ken Burns hero stage, 60-second vision film modal, 29-card concept marquee, dual Dark Onyx / Warm Travertine themes, and partner intake workflows.
+						</p>
+					</div>
+					<div>
+						<div class="tag-cloud">
+							<span class="tech-chip">Custom WordPress 7.x</span>
+							<span class="tech-chip">Interactive Media</span>
+							<span class="tech-chip">Dark / Light UI</span>
+						</div>
+						<a href="<?php echo esc_url( $cp_nd_url ); ?>" target="_blank" rel="noopener noreferrer" class="project-card__link">
+							Launch <?php echo esc_html( wp_parse_url( $cp_nd_url, PHP_URL_HOST ) ?: 'neptunesdomain.com' ); ?> ↗
 						</a>
 					</div>
 				</article>
@@ -888,7 +1000,15 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 					<a href="<?php echo esc_url( $cp_portfolio_url ); ?>" target="_blank" rel="noopener noreferrer" class="spotlight-card connect-card">
 						<div>
 							<div class="connect-card__label">Featured Live Web Portfolio</div>
-							<div class="connect-card__value">qualityoflifehospicenv.com</div>
+							<div class="connect-card__value"><?php echo esc_html( wp_parse_url( $cp_portfolio_url, PHP_URL_HOST ) ?: 'qualityoflifehospicenv.com' ); ?></div>
+						</div>
+						<span class="tech-chip">Visit ↗</span>
+					</a>
+
+					<a href="<?php echo esc_url( $cp_nd_url ); ?>" target="_blank" rel="noopener noreferrer" class="spotlight-card connect-card">
+						<div>
+							<div class="connect-card__label">Lead Web Developer • Client: <?php echo esc_html( $cp_nd_client ); ?></div>
+							<div class="connect-card__value"><?php echo esc_html( wp_parse_url( $cp_nd_url, PHP_URL_HOST ) ?: 'neptunesdomain.com' ); ?></div>
 						</div>
 						<span class="tech-chip">Visit ↗</span>
 					</a>

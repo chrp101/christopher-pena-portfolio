@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CP_THEME_VERSION', '1.4.1' );
+define( 'CP_THEME_VERSION', '1.5.0' );
 
 /**
  * Theme Setup
@@ -251,6 +251,56 @@ function cp_portfolio_customize_register( $wp_customize ) {
 			array(
 				'label'       => __( 'Featured Portfolio Screenshot (Optional Override)', 'christopher-pena' ),
 				'description' => __( 'Defaults to the bundled Quality of Life Hospice NV live screenshot.', 'christopher-pena' ),
+				'section'     => 'cp_section_portfolio',
+			)
+		)
+	);
+
+	/* Flagship Showcase #2: Neptune's Domain */
+	$nd_fields = array(
+		'cp_nd_url'    => array( "Neptune's Domain Live URL", 'https://neptunesdomain.com/', 'esc_url_raw', 'url' ),
+		'cp_nd_title'  => array( "Neptune's Domain Project Title", "Neptune's Domain — Las Vegas", 'sanitize_text_field', 'text' ),
+		'cp_nd_client' => array( "Neptune's Domain Client / Founder", 'Afhor Blake', 'sanitize_text_field', 'text' ),
+		'cp_nd_desc'   => array(
+			"Neptune's Domain Project Overview",
+			"Served as the major website developer for client and founder Afhor Blake, architecting and building a custom WordPress theme (neptunes-domain-under-dev) from scratch for Las Vegas's planned year-round indoor aquatic and entertainment destination.",
+			'sanitize_textarea_field',
+			'textarea',
+		),
+	);
+
+	foreach ( $nd_fields as $id => $cfg ) {
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => $cfg[1],
+				'sanitize_callback' => $cfg[2],
+			)
+		);
+		$wp_customize->add_control(
+			$id,
+			array(
+				'label'   => $cfg[0],
+				'section' => 'cp_section_portfolio',
+				'type'    => $cfg[3],
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'cp_nd_image',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'cp_nd_image',
+			array(
+				'label'       => __( "Neptune's Domain Screenshot (Optional Override)", 'christopher-pena' ),
+				'description' => __( "Defaults to the bundled Neptune's Domain live screenshot.", 'christopher-pena' ),
 				'section'     => 'cp_section_portfolio',
 			)
 		)

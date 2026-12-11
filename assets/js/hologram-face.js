@@ -91,15 +91,24 @@
     return Math.max(0.0, 1.0 - easeOut);
   }
 
-  function onPointerActivity(clientX, clientY) {
-    if (lastPointerX !== null && lastPointerY !== null) {
+  function wakeHologram(now) {
+    lastMoveTime = now;
+    if (state === 'FACE' || state === 'TO_FACE') {
+      state = 'TO_HOLO';
+      if (now + 900 < nextBlinkAt) {
+        scheduleNextBlink(now, true);
+      }
+    }
+  }
+
+  function onPointerActivity(clientX, clientY, forceWake) {
+    if (!forceWake && lastPointerX !== null && lastPointerY !== null) {
       var dist = Math.hypot(clientX - lastPointerX, clientY - lastPointerY);
       if (dist < 2.0 && state === 'FACE') return;
     }
     lastPointerX = clientX;
     lastPointerY = clientY;
     var now = performance.now();
-    lastMoveTime = now;
 
     var rect = stage.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
@@ -109,26 +118,44 @@
       var dy = clientY - cy;
       var maxYaw = 0.50;
       var maxPitch = 0.34;
-      targetYaw = Math.max(-maxYaw, Math.min(maxYaw, Math.atan2(dx, 500)));
-      targetPitch = Math.max(-maxPitch, Math.min(maxPitch, Math.atan2(dy, 460)));
+      var distScaleX = window.innerWidth <= 1024 ? 320 : 500;
+      var distScaleY = window.innerWidth <= 1024 ? 320 : 460;
+      targetYaw = Math.max(-maxYaw, Math.min(maxYaw, Math.atan2(dx, distScaleX)));
+      targetPitch = Math.max(-maxPitch, Math.min(maxPitch, Math.atan2(dy, distScaleY)));
     }
 
-    // Trigger staged transformation if currently showing original face or returning to it
-    if (state === 'FACE' || state === 'TO_FACE') {
-      state = 'TO_HOLO';
-      if (now + 900 < nextBlinkAt) {
-        scheduleNextBlink(now, true);
-      }
-    }
+    wakeHologram(now);
   }
 
   window.addEventListener('mousemove', function (e) {
-    onPointerActivity(e.clientX, e.clientY);
+    onPointerActivity(e.clientX, e.clientY, false);
+  }, { passive: true });
+
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches.length > 0) {
+      onPointerActivity(e.touches[0].clientX, e.touches[0].clientY, true);
+    }
   }, { passive: true });
 
   window.addEventListener('touchmove', function (e) {
     if (e.touches && e.touches.length > 0) {
-      onPointerActivity(e.touches[0].clientX, e.touches[0].clientY);
+      onPointerActivity(e.touches[0].clientX, e.touches[0].clientY, true);
+    }
+  }, { passive: true });
+
+  var lastScrollY = window.scrollY || window.pageYOffset || 0;
+  window.addEventListener('scroll', function () {
+    var curScrollY = window.scrollY || window.pageYOffset || 0;
+    var dyScroll = curScrollY - lastScrollY;
+    if (Math.abs(dyScroll) < 2) return;
+    lastScrollY = curScrollY;
+
+    if (window.innerWidth <= 1024 && !prefersReducedMotion) {
+      var now = performance.now();
+      var scrollPhase = curScrollY * 0.012;
+      targetYaw = 0.16 + Math.sin(scrollPhase) * 0.12;
+      targetPitch = Math.max(-0.22, Math.min(0.22, -dyScroll * 0.005 + Math.cos(scrollPhase * 0.85) * 0.06));
+      wakeHologram(now);
     }
   }, { passive: true });
 
@@ -566,8 +593,8 @@
 
     function resizeGL() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var cw = Math.max(160, stage.clientWidth);
-      var ch = Math.max(220, stage.clientHeight);
+      var cw = Math.max(48, stage.clientWidth);
+      var ch = Math.max(64, stage.clientHeight);
       var tw = Math.round(cw * dpr);
       var th = Math.round(ch * dpr);
       if (canvas.width !== tw || canvas.height !== th) {
@@ -699,7 +726,7 @@
         gl.uniform1f(wLoc.uBlink, blinkVal);
         gl.uniform1f(wLoc.uLightMode, isLight);
         gl.uniform1f(wLoc.uAlphaScale, 0.86);
-        gl.uniform1f(wLoc.uPointSize, (window.devicePixelRatio || 1) * 2.1);
+        gl.uniform1f(wLoc.uPointSize, (window.devicePixelRatio || 1) * (stage.clientWidth < 120 ? 1.25 : 2.1));
 
         gl.bindBuffer(gl.ARRAY_BUFFER, linePosBuf);
         gl.enableVertexAttribArray(wLoc.aPos);
