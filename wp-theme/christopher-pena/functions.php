@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CP_THEME_VERSION', '1.5.0' );
+define( 'CP_THEME_VERSION', '1.6.0' );
 
 /**
  * Theme Setup
@@ -301,6 +301,55 @@ function cp_portfolio_customize_register( $wp_customize ) {
 			array(
 				'label'       => __( "Neptune's Domain Screenshot (Optional Override)", 'christopher-pena' ),
 				'description' => __( "Defaults to the bundled Neptune's Domain live screenshot.", 'christopher-pena' ),
+				'section'     => 'cp_section_portfolio',
+			)
+		)
+	);
+
+	/* Flagship Showcase #3: Fortune Royale 2 */
+	$fr_fields = array(
+		'cp_fr_url'   => array( 'Fortune Royale Live URL', 'https://christopherpena.ink/FortuneRoyale/', 'esc_url_raw', 'url' ),
+		'cp_fr_title' => array( 'Fortune Royale Project Title', 'Fortune Royale 2 — 3D Real Estate Showcase', 'sanitize_text_field', 'text' ),
+		'cp_fr_desc'  => array(
+			'Fortune Royale Project Overview',
+			'Architected and built a custom WordPress 7.2 property platform (fortune-royale-house) from scratch for a dual For Sale & For Rent two-story residence showcase featuring instant bilingual localization and Light / Dark UI modes.',
+			'sanitize_textarea_field',
+			'textarea',
+		),
+	);
+
+	foreach ( $fr_fields as $id => $cfg ) {
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => $cfg[1],
+				'sanitize_callback' => $cfg[2],
+			)
+		);
+		$wp_customize->add_control(
+			$id,
+			array(
+				'label'   => $cfg[0],
+				'section' => 'cp_section_portfolio',
+				'type'    => $cfg[3],
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'cp_fr_image',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'cp_fr_image',
+			array(
+				'label'       => __( 'Fortune Royale Screenshot (Optional Override)', 'christopher-pena' ),
+				'description' => __( 'Defaults to the bundled Fortune Royale 2 live screenshot.', 'christopher-pena' ),
 				'section'     => 'cp_section_portfolio',
 			)
 		)

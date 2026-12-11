@@ -14,6 +14,7 @@ $cp_email         = get_theme_mod( 'cp_contact_email', 'pena.christopher@gmail.c
 $cp_linkedin_url  = get_theme_mod( 'cp_linkedin_url', 'https://www.linkedin.com/in/pena-christopher/' );
 $cp_portfolio_url = get_theme_mod( 'cp_portfolio_url', 'https://qualityoflifehospicenv.com/' );
 $cp_nd_url        = get_theme_mod( 'cp_nd_url', 'https://neptunesdomain.com/' );
+$cp_fr_url        = get_theme_mod( 'cp_fr_url', 'https://christopherpena.ink/FortuneRoyale/' );
 $cp_github_url    = get_theme_mod( 'cp_github_url', 'https://github.com/chrp101' );
 $cp_resume_mod    = get_theme_mod( 'cp_resume_url', '' );
 $cp_resume_filename = 'christopher-pena-resume-v' . CP_THEME_VERSION . '.pdf';
@@ -32,6 +33,7 @@ $cp_resume_url    = ! empty( $cp_resume_mod )
 			<a href="<?php echo esc_url( $cp_linkedin_url ); ?>" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 			<a href="<?php echo esc_url( $cp_portfolio_url ); ?>" target="_blank" rel="noopener noreferrer">Portfolio: QoL Hospice NV</a>
 			<a href="<?php echo esc_url( $cp_nd_url ); ?>" target="_blank" rel="noopener noreferrer">Portfolio: Neptune's Domain</a>
+			<a href="<?php echo esc_url( $cp_fr_url ); ?>" target="_blank" rel="noopener noreferrer">Portfolio: Fortune Royale 3D</a>
 			<a href="<?php echo esc_url( $cp_github_url ); ?>" target="_blank" rel="noopener noreferrer">GitHub</a>
 			<a href="#top">Back to Top ↑</a>
 		</div>
