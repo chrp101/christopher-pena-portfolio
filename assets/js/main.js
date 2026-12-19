@@ -369,6 +369,7 @@
         '[200 OK]  Portfolio 1 → https://qualityoflifehospicenv.com/\n' +
         '[200 OK]  Portfolio 2 → https://neptunesdomain.com/ (Client: Afhor Blake)\n' +
         '[200 OK]  Portfolio 3 → https://christopherpena.ink/FortuneRoyale/ (Three.js 3D)\n' +
+        '[200 OK]  Portfolio 4 → https://christopherpena.ink/DivineToastt/ (Culinary & REST Booking)\n' +
         '[PROFILE] LinkedIn    → https://www.linkedin.com/in/pena-christopher/\n' +
         '[CODE]    GitHub      → https://github.com/chrp101'
     }

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CP_THEME_VERSION', '1.6.0' );
+define( 'CP_THEME_VERSION', '1.7.0' );
 
 /**
  * Theme Setup
@@ -350,6 +350,55 @@ function cp_portfolio_customize_register( $wp_customize ) {
 			array(
 				'label'       => __( 'Fortune Royale Screenshot (Optional Override)', 'christopher-pena' ),
 				'description' => __( 'Defaults to the bundled Fortune Royale 2 live screenshot.', 'christopher-pena' ),
+				'section'     => 'cp_section_portfolio',
+			)
+		)
+	);
+
+	/* Flagship Showcase #4: Divine Toastt */
+	$dt_fields = array(
+		'cp_dt_url'   => array( 'Divine Toastt Live URL', 'https://christopherpena.ink/DivineToastt/', 'esc_url_raw', 'url' ),
+		'cp_dt_title' => array( 'Divine Toastt Project Title', 'Divine Toastt — Las Vegas Culinary & Private Dining', 'sanitize_text_field', 'text' ),
+		'cp_dt_desc'  => array(
+			'Divine Toastt Project Overview',
+			'Architected and built a custom WordPress theme (divine-toastt) from scratch for a luxury gourmet catering and private dining company in Las Vegas, NV ("Dinner, divinely done."), pairing dark obsidian editorial aesthetics with sub-second media delivery.',
+			'sanitize_textarea_field',
+			'textarea',
+		),
+	);
+
+	foreach ( $dt_fields as $id => $cfg ) {
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => $cfg[1],
+				'sanitize_callback' => $cfg[2],
+			)
+		);
+		$wp_customize->add_control(
+			$id,
+			array(
+				'label'   => $cfg[0],
+				'section' => 'cp_section_portfolio',
+				'type'    => $cfg[3],
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'cp_dt_image',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'cp_dt_image',
+			array(
+				'label'       => __( 'Divine Toastt Screenshot (Optional Override)', 'christopher-pena' ),
+				'description' => __( 'Defaults to the bundled Divine Toastt live screenshot.', 'christopher-pena' ),
 				'section'     => 'cp_section_portfolio',
 			)
 		)

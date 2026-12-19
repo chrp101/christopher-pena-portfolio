@@ -65,6 +65,17 @@ $cp_fr_img        = ! empty( $cp_fr_img_mod )
 	? $cp_fr_img_mod
 	: get_template_directory_uri() . '/assets/images/fortune-royale-preview.png';
 
+$cp_dt_url        = get_theme_mod( 'cp_dt_url', 'https://christopherpena.ink/DivineToastt/' );
+$cp_dt_title      = get_theme_mod( 'cp_dt_title', 'Divine Toastt — Las Vegas Culinary & Private Dining' );
+$cp_dt_desc       = get_theme_mod(
+	'cp_dt_desc',
+	'Architected and built a custom WordPress theme (divine-toastt) from scratch for a luxury gourmet catering and private dining company in Las Vegas, NV ("Dinner, divinely done."), pairing dark obsidian editorial aesthetics with sub-second media delivery.'
+);
+$cp_dt_img_mod    = get_theme_mod( 'cp_dt_image', '' );
+$cp_dt_img        = ! empty( $cp_dt_img_mod )
+	? $cp_dt_img_mod
+	: get_template_directory_uri() . '/assets/images/divine-toastt-preview.png';
+
 $roles_raw        = get_theme_mod(
 	'cp_hero_roles',
 	'Senior Software QA & Automation Engineer, Python · Selenium · Pytest · API Testing · SQL, Regulated Healthcare & Gaming Software QA, IT Operations & Custom WordPress Developer'
@@ -119,6 +130,9 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 						</a>
 						<a href="<?php echo esc_url( $cp_fr_url ); ?>" target="_blank" rel="noopener noreferrer">
 							<span>●</span> Portfolio: christopherpena.ink/FortuneRoyale
+						</a>
+						<a href="<?php echo esc_url( $cp_dt_url ); ?>" target="_blank" rel="noopener noreferrer">
+							<span>●</span> Portfolio: christopherpena.ink/DivineToastt
 						</a>
 					</div>
 				</div>
@@ -499,6 +513,80 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 				</article>
 			</div>
 
+			<div class="portfolio-stage">
+				<article class="showcase-shell">
+					<div class="showcase-grid">
+						<div class="browser-mockup">
+							<div class="browser-mockup__chrome">
+								<div class="hud-dots" aria-hidden="true">
+									<span></span><span></span><span></span>
+								</div>
+								<div class="browser-mockup__url">
+									<span>🔒</span>
+									<span><?php echo esc_html( $cp_dt_url ); ?></span>
+								</div>
+								<a href="<?php echo esc_url( $cp_dt_url ); ?>" target="_blank" rel="noopener noreferrer" class="tech-chip">Open ↗</a>
+							</div>
+							<a href="<?php echo esc_url( $cp_dt_url ); ?>" target="_blank" rel="noopener noreferrer" class="browser-mockup__viewport" aria-label="Visit <?php echo esc_attr( $cp_dt_title ); ?> live website">
+								<img src="<?php echo esc_url( $cp_dt_img ); ?>" alt="<?php echo esc_attr( $cp_dt_title ); ?> Live Preview" loading="lazy" />
+								<span class="browser-mockup__badge">CUSTOM WP THEME &amp; REST BOOKING ENGINE // LAS VEGAS, NV</span>
+							</a>
+						</div>
+
+						<div class="showcase-info">
+							<div class="showcase-info__eyebrow">● Flagship Live Portfolio • Luxury Culinary &amp; Private Dining Platform</div>
+							<h3 class="showcase-info__title"><?php echo esc_html( $cp_dt_title ); ?></h3>
+
+							<div class="case-tabs" role="tablist" aria-label="<?php echo esc_attr( $cp_dt_title ); ?> Case Study Details">
+								<button type="button" class="case-tab is-active" data-case-target="dt-case-overview">01 // Custom WP &amp; SEO</button>
+								<button type="button" class="case-tab" data-case-target="dt-case-booking">02 // REST Booking Engine</button>
+								<button type="button" class="case-tab" data-case-target="dt-case-cinema">03 // Cinema &amp; Motion UX</button>
+							</div>
+
+							<div class="case-panel is-active" id="dt-case-overview">
+								<p><?php echo esc_html( $cp_dt_desc ); ?></p>
+								<ul class="case-highlights">
+									<li>Custom WordPress theme &amp; 5 dedicated PHP templates (<code>menu</code>, <code>services</code>, <code>booking</code>, <code>faq</code>, <code>contact</code>)</li>
+									<li>Self-hosted preloaded WOFF2 typography &amp; responsive <code>srcset</code> WebP culinary photography</li>
+									<li>Rich Schema.org JSON-LD graphs (<code>FoodEstablishment</code>, <code>Menu</code>, <code>FAQPage</code>, <code>VideoObject</code> &amp; <code>BreadcrumbList</code>)</li>
+								</ul>
+							</div>
+
+							<div class="case-panel" id="dt-case-booking">
+								<p>Engineered a native <strong>2-step interactive date reservation and event inquiry engine</strong> powered by custom WordPress REST API endpoints (<code>/wp-json/divine-toastt/v1</code>)—eliminating heavy third-party booking plugins.</p>
+								<ul class="case-highlights">
+									<li>Live monthly availability calendar via <code>GET /divine-toastt/v1/availability</code> with service time-slot selection</li>
+									<li>Structured multi-step inquiry submission via <code>POST /divine-toastt/v1/bookings</code> (1–2,000 guests)</li>
+									<li>Dietary/allergy intake, occasion routing &amp; LiteSpeed Cache / SMTP delivery integration</li>
+								</ul>
+							</div>
+
+							<div class="case-panel" id="dt-case-cinema">
+								<p>Crafted a cinematic storytelling journey combining a pre-entry film gate, synchronized <strong>WebVTT closed-caption engine</strong>, course-by-course menu grids, and tactile scroll-driven motion.</p>
+								<ul class="case-highlights">
+									<li>Cinematic intro film modal &amp; 30-second HD showcase player with live WebVTT <code>CC</code> &amp; sound toggles</li>
+									<li>Curated Starters &amp; Farm course showcase, infinite horizontal event marquee &amp; 4-step process flow</li>
+									<li>Scroll-reveal clip masks, interactive 3D card tilt &amp; accessible 7-item FAQ accordion</li>
+								</ul>
+							</div>
+
+							<div class="tag-cloud">
+								<span class="tech-chip">Custom WordPress Theme</span>
+								<span class="tech-chip">WP REST API Booking</span>
+								<span class="tech-chip">WebVTT Cinema Player</span>
+								<span class="tech-chip">Schema.org JSON-LD</span>
+								<span class="tech-chip">Las Vegas Hospitality</span>
+							</div>
+
+							<div class="hero__actions" style="margin-bottom:0;">
+								<a href="<?php echo esc_url( $cp_dt_url ); ?>" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Visit Live Website ↗</a>
+								<a href="#contact" class="btn btn--ghost btn--sm">Connect With Christopher</a>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+
 			<div class="filter-bar" data-reveal>
 				<div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted);">
 					DELIVERABLES.INDEX // FILTER BY DOMAIN
@@ -576,6 +664,29 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 						</div>
 						<a href="<?php echo esc_url( $cp_fr_url ); ?>" target="_blank" rel="noopener noreferrer" class="project-card__link">
 							Launch FortuneRoyale ↗
+						</a>
+					</div>
+				</article>
+
+				<article class="spotlight-card project-card" data-category="web" data-reveal="scale" data-delay="75">
+					<div>
+						<div class="project-card__top">
+							<span class="project-card__cat">Luxury Culinary &amp; Private Dining • Las Vegas, NV</span>
+							<span class="tech-chip">Live Site</span>
+						</div>
+						<h3 class="project-card__title">Divine Toastt — Culinary &amp; Booking Platform</h3>
+						<p class="project-card__desc">
+							Custom WordPress theme built from scratch featuring a cinematic pre-entry film gate, WebVTT captioned HD video showcase, native WP REST API 2-step availability calendar &amp; booking engine, and rich Schema.org culinary structured data.
+						</p>
+					</div>
+					<div>
+						<div class="tag-cloud">
+							<span class="tech-chip">Custom WordPress</span>
+							<span class="tech-chip">WP REST Booking API</span>
+							<span class="tech-chip">Cinema &amp; Schema SEO</span>
+						</div>
+						<a href="<?php echo esc_url( $cp_dt_url ); ?>" target="_blank" rel="noopener noreferrer" class="project-card__link">
+							Launch DivineToastt ↗
 						</a>
 					</div>
 				</article>
@@ -1128,6 +1239,14 @@ $first_role       = ! empty( $roles_arr[0] ) ? $roles_arr[0] : 'Senior Software 
 						<div>
 							<div class="connect-card__label">PropTech &amp; Three.js 3D Digital Twin</div>
 							<div class="connect-card__value">christopherpena.ink/FortuneRoyale</div>
+						</div>
+						<span class="tech-chip">Visit ↗</span>
+					</a>
+
+					<a href="<?php echo esc_url( $cp_dt_url ); ?>" target="_blank" rel="noopener noreferrer" class="spotlight-card connect-card">
+						<div>
+							<div class="connect-card__label">Luxury Culinary &amp; REST Booking Platform</div>
+							<div class="connect-card__value">christopherpena.ink/DivineToastt</div>
 						</div>
 						<span class="tech-chip">Visit ↗</span>
 					</a>
